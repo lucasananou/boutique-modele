@@ -605,6 +605,28 @@ model NewsletterSubscriber {
   unsubscribedAt DateTime?
 }
 
+/// Rétractations en ligne (formulaire /retractation, art. L221-21 conso).
+/// `createdAt` = date et heure de la demande (preuve). Une ligne par envoi du
+/// formulaire, jamais modifiée sauf `emailSentAt`.
+model WithdrawalRequest {
+  id             String    @id @default(cuid())
+  /// Référence saisie par la cliente (ex. VAU-2026-0001).
+  orderReference String
+  /// Commande retrouvée (référence + e-mail concordants), sinon null.
+  orderId        String?
+  name           String
+  email          String
+  /// Articles concernés (texte libre, vide = toute la commande).
+  items          String?
+  locale         String    @default("fr")
+  /// Accusé de réception parti (Resend accepté).
+  emailSentAt    DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@index([orderReference])
+  @@index([createdAt])
+}
+
 /* ---- Auth.js (Prisma adapter) ---- */
 
 model Account {

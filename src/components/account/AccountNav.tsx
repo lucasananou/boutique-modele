@@ -2,6 +2,7 @@ import Link from "next/link";
 import { logout } from "@/app/(shop)/compte/actions";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { t } from "@/lib/translations";
+import { withdrawalHref, withdrawalLinkLabel } from "@/lib/withdrawal";
 
 export function AccountNav({
   active,
@@ -41,6 +42,12 @@ export function AccountNav({
           {copy.account.logout}
         </button>
       </form>
+      <Link
+        href={localizedPath(withdrawalHref(), locale)}
+        className="mt-4 pt-4 border-t border-ink/10 font-sans text-[13px] px-3 text-warm-500 underline underline-offset-2 decoration-champagne hover:text-champagne transition-colors"
+      >
+        {withdrawalLinkLabel[locale]}
+      </Link>
     </nav>
   );
 }

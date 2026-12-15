@@ -9,6 +9,7 @@ import { AccountNav } from "@/components/account/AccountNav";
 import { headers } from "next/headers";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { t } from "@/lib/translations";
+import { withdrawalHref, withdrawalLinkLabel, withdrawalOpen } from "@/lib/withdrawal";
 
 export async function generateMetadata(): Promise<Metadata> {
   const localeHeader = (await headers()).get("x-store-locale");
@@ -137,6 +138,16 @@ export default async function CommandesPage() {
                       {formatMoney(order.amountTotal, order.currency, locale)}
                     </span>
                   </div>
+                  {withdrawalOpen(order) && (
+                    <div className="mt-4 font-sans text-[13px]">
+                      <Link
+                        href={localizedPath(withdrawalHref(order.reference), locale)}
+                        className="text-ink border-b border-champagne hover:text-champagne transition-colors"
+                      >
+                        {withdrawalLinkLabel[locale]}
+                      </Link>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

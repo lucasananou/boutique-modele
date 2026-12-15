@@ -9,6 +9,7 @@ import { formatPriceLocale } from "@/lib/format";
 import { localeFromPathname, localizedPath, type Locale } from "@/lib/i18n";
 import { t } from "@/lib/translations";
 import { currencyFor } from "@/lib/currency";
+import { withdrawalHref, withdrawalLinkLabel } from "@/lib/withdrawal";
 import { trackEvent, gaItem } from "@/lib/analytics";
 import { trackEvent as liveTrack } from "@/lib/live/client";
 import {
@@ -391,6 +392,17 @@ function CommandeContent() {
                     </span>
                   ))}
                 </div>
+
+                <p className="mt-4 text-center font-sans text-[12px] leading-[1.6] text-warm-500">
+                  {withdrawalNotice[locale]}{" "}
+                  <Link
+                    href={localizedPath(withdrawalHref(), locale)}
+                    className="text-ink underline underline-offset-2 decoration-champagne hover:text-champagne"
+                  >
+                    {withdrawalLinkLabel[locale]}
+                  </Link>
+                  .
+                </p>
               </Section>
             </form>
           </div>
@@ -471,3 +483,10 @@ function Input({
     />
   );
 }
+
+/** Phrase obligatoire : la page de paiement indique où se trouve la rétractation en ligne. */
+const withdrawalNotice: Record<Locale, string> = {
+  fr: "Droit de rétractation : vous pourrez renoncer à votre commande en ligne, depuis le lien « Renoncer au contrat » en bas de chaque page, dans votre compte et dans l'e-mail de confirmation :",
+  en: "Right of withdrawal: you can withdraw from your order online, from the “Withdraw from the contract” link at the bottom of every page, in your account and in the confirmation e-mail:",
+  he: "זכות ביטול: ניתן לבטל את ההזמנה באינטרנט, דרך הקישור בתחתית כל עמוד, בחשבון שלך ובדוא״ל האישור:",
+};

@@ -8,6 +8,12 @@ import { formatMoney } from "@/lib/currency";
 import { localizedPath, localeConfig, type Locale } from "@/lib/i18n";
 import { interpolate, t } from "@/lib/translations";
 import { store } from "@/stores";
+import {
+  formatParisDateTime,
+  withdrawalCopy,
+  withdrawalHref,
+  withdrawalLinkLabel,
+} from "@/lib/withdrawal";
 
 const apiKey = process.env.RESEND_API_KEY;
 
@@ -31,18 +37,23 @@ interface SendArgs {
  * l'envoi réel). Avec EMAIL_LOG_DIR, l'e-mail complet est aussi écrit en
  * fichier HTML (relecture des gabarits en préproduction, rien n'est envoyé).
  */
-async function send({ to, subject, html }: SendArgs): Promise<boolean> {
+async function send(args: SendArgs): Promise<boolean> {
+  return Boolean(await sendWithId(args));
+}
+
+/** Comme `send`, mais renvoie l'identifiant Resend (preuve d'envoi) ou null. */
+async function sendWithId({ to, subject, html }: SendArgs): Promise<string | null> {
   if (!resend) {
     const dest = Array.isArray(to) ? to.join(", ") : to;
     console.info(`[email:démo] « ${subject} » → ${dest}`);
     await logToFile(dest, subject, html);
-    return false;
+    return null;
   }
   try {
     // Resend ne lève pas d'exception quand il refuse l'envoi (expéditeur ou
     // domaine invalide…) : il renvoie `error`. Sans ce contrôle, les échecs
     // passaient inaperçus.
-    const { error } = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: FROM,
       to,
       subject,
@@ -51,12 +62,12 @@ async function send({ to, subject, html }: SendArgs): Promise<boolean> {
     });
     if (error) {
       console.error(`[email] refusé par Resend (« ${subject} ») :`, error.message);
-      return false;
+      return null;
     }
-    return true;
+    return data?.id ?? "envoye";
   } catch (e) {
     console.error("[email] échec d'envoi:", e);
-    return false;
+    return null;
   }
 }
 
@@ -265,11 +276,81 @@ export async function sendOrderConfirmation(o: OrderForEmail) {
         itemsTable(o, locale) +
         (o.giftWrap ? p(copy.gift) : "") +
         p(copy.orderOutro) +
-        (subscription ? p(extra.subNote) + (o.manageToken ? cta(manageUrl(o.manageToken, locale), extra.manage) : "") : ""),
+        (subscription ? p(extra.subNote) + (o.manageToken ? cta(manageUrl(o.manageToken, locale), extra.manage) : "") : "") +
+        withdrawalLine(o.reference, locale),
       undefined,
       locale,
     ),
   });
+}
+
+/** Lien « Renoncer au contrat ici » (obligatoire dans la confirmation de commande). */
+function withdrawalLine(reference: string, locale: Locale): string {
+  const href = `${originForLocale(locale)}${localizedPath(withdrawalHref(reference), locale)}`;
+  const lead =
+    locale === "en"
+      ? "Changed your mind? You have a right of withdrawal: "
+      : locale === "he"
+        ? "שינית את דעתך? יש לך זכות ביטול: "
+        : "Vous changez d'avis ? Vous disposez d'un droit de rétractation : ";
+  return `<p style="font-family:Arial,sans-serif;font-size:12.5px;line-height:1.7;color:#8a8175;margin:18px 0 0;">${lead}<a href="${href}" style="color:#211c17;text-decoration:underline;">${withdrawalLinkLabel[locale]}</a>.</p>`;
+}
+
+/**
+ * Accusé de réception d'une rétractation en ligne : à la cliente (contenu,
+ * date et heure) + copie à la boîte de la boutique. Renvoie l'id Resend du
+ * mail cliente (null si non parti).
+ */
+export async function sendWithdrawalReceipt(w: {
+  name: string;
+  email: string;
+  orderReference: string;
+  items?: string | null;
+  createdAt: Date;
+  locale?: Locale;
+  matched: boolean;
+}): Promise<string | null> {
+  const locale = w.locale ?? "fr";
+  const c = withdrawalCopy[locale];
+  const date = formatParisDateTime(w.createdAt, locale);
+  const row = (k: string, v: string) =>
+    `<tr><td style="padding:6px 12px 6px 0;font-family:Arial,sans-serif;font-size:12.5px;color:#8a8175;vertical-align:top;white-space:nowrap;">${k}</td><td style="padding:6px 0;font-family:Arial,sans-serif;font-size:13.5px;color:#211c17;">${v}</td></tr>`;
+  const table = (cc: typeof c, d: string) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;">
+    ${row(cc.name, escapeHtml(w.name))}
+    ${row(cc.reference, escapeHtml(w.orderReference))}
+    ${row(cc.email.split(" (")[0], escapeHtml(w.email))}
+    ${row(cc.items.split(" (")[0], w.items ? escapeHtml(w.items).replace(/\n/g, "<br>") : cc.labelAll)}
+    ${row("Date", d)}
+  </table>`;
+  const firstName = escapeHtml(w.name.split(" ")[0] ?? "");
+  const id = await sendWithId({
+    to: w.email,
+    subject: interpolate(c.mailSubject, { reference: w.orderReference }),
+    html: layout(
+      c.mailTitle,
+      p(interpolate(c.mailIntro, { name: firstName, date })) + table(c, date) + p(c.mailOutro),
+      undefined,
+      locale,
+    ),
+  });
+  const frDate = formatParisDateTime(w.createdAt, "fr");
+  await send({
+    to: brand.contact.email,
+    subject: `Rétractation en ligne — ${w.orderReference}${w.matched ? "" : " (commande non retrouvée)"}`,
+    html: layout(
+      "Nouvelle rétractation",
+      p(
+        `Demande enregistrée le <strong>${frDate}</strong>. ` +
+          (w.matched
+            ? "Commande retrouvée (référence et e-mail concordants)."
+            : "⚠️ Référence et e-mail ne correspondent à aucune commande : vérifier à la main.") +
+          ` Accusé à la cliente : ${id ? "parti" : "NON parti"}.`,
+      ) +
+        table(withdrawalCopy.fr, frDate) +
+        p("À traiter : adresse de retour à la cliente, puis remboursement sous 14 jours."),
+    ),
+  });
+  return id;
 }
 
 /** Rappel avant renouvellement d'un abonnement (promis sur le site). */

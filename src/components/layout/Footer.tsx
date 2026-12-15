@@ -7,6 +7,7 @@ import { InstagramIcon, PinterestIcon } from "@/components/ui/icons";
 import { headers } from "next/headers";
 import { defaultLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { t } from "@/lib/translations";
+import { withdrawalHref, withdrawalLinkLabel } from "@/lib/withdrawal";
 
 const wordmark = brand.name.split(" ")[0];
 
@@ -176,7 +177,13 @@ export async function Footer() {
           <span className="font-sans text-[12px] text-warm-300/60">
             © 2026 {brand.legalName}. {copy.footer.rights}
           </span>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <Link
+              href={localizedPath(withdrawalHref(), locale)}
+              className="font-sans text-[12px] text-warm-300 underline underline-offset-2 decoration-warm-300/40 hover:text-ivory transition-colors"
+            >
+              {withdrawalLinkLabel[locale]}
+            </Link>
             {footerNav.legal.map((l) => (
               <Link
                 key={l.label}

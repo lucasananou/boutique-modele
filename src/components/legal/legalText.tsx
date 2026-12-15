@@ -179,9 +179,16 @@ export function CgvText({ locale }: { locale: Locale }) {
         suivants du Code de la consommation).
         {returnDays > 14 &&
           ` À titre commercial, ce délai est porté à ${returnDays} jours.`}{" "}
-        Pour l&apos;exercer, il adresse une déclaration dénuée d&apos;ambiguïté par e-mail à{" "}
-        <a href={`mailto:${legalEmail}`}>{legalEmail}</a>, ou utilise le{" "}
-        <L href="/retractation" locale={locale}>formulaire de rétractation</L>.
+        Pour l&apos;exercer, le plus simple est la fonction de rétractation en ligne : la page{" "}
+        <L href="/retractation" locale={locale}>« Renoncer au contrat »</L>, accessible par le
+        lien « Renoncer au contrat ici » en bas de chaque page du site, dans l&apos;espace client
+        et dans l&apos;e-mail de confirmation de commande. Le client y indique son nom, la
+        référence de la commande et son adresse e-mail, puis clique sur « Confirmer la
+        rétractation » ; un accusé de réception reprenant le contenu de la demande, la date et
+        l&apos;heure lui est envoyé immédiatement par e-mail. Il peut aussi adresser une
+        déclaration dénuée d&apos;ambiguïté par e-mail à{" "}
+        <a href={`mailto:${legalEmail}`}>{legalEmail}</a> ou utiliser le formulaire type de
+        cette même page.
       </p>
       <p>
         Les produits sont retournés au plus tard 14 jours après la communication de sa décision,
@@ -373,12 +380,11 @@ export function RetractationText() {
   return (
     <>
       <p>
-        Vous pouvez exercer votre droit de rétractation en nous écrivant simplement à{" "}
-        <a href={`mailto:${legalEmail}`}>{legalEmail}</a>, ou en recopiant le modèle ci-dessous
+        Le formulaire en ligne ci-dessus suffit. Vous pouvez aussi nous écrire à{" "}
+        <a href={`mailto:${legalEmail}`}>{legalEmail}</a>, ou recopier le modèle ci-dessous
         (annexe à l&apos;article R221-1 du Code de la consommation). Délai et modalités : voir
         l&apos;article 7 des conditions générales de vente.
       </p>
-      <h2>Formulaire de rétractation</h2>
       <p>
         (Veuillez compléter et renvoyer le présent formulaire uniquement si vous souhaitez vous
         rétracter du contrat.)
