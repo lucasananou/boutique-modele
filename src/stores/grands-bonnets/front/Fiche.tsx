@@ -1,5 +1,6 @@
 "use client";
 
+import { BIENTOT, venteOuverte } from "@/lib/vente";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Couleur } from "./catalog";
 import { addLine, readCart, unites } from "./cart";
@@ -66,7 +67,7 @@ export function Fiche(p: Props) {
             {d && b && <p>Sur l’étiquette, vous lirez la taille européenne : <b>{europe(d)}{b}</b>.</p>}
             <p><a href="/guide-des-tailles">Comment me mesurer</a></p>
           </div>
-          <button type="button" className="btn panneau__btn" ref={bouton} onClick={ajouter}>{choisie ? `Ajouter en ${choisie[0]}` : "Ajouter au panier"}</button>
+          <button type="button" className="btn panneau__btn" ref={bouton} disabled={!venteOuverte} onClick={ajouter}>{venteOuverte ? choisie ? `Ajouter en ${choisie[0]}` : "Ajouter au panier" : BIENTOT}</button>
           <p className="etat" role="status">
             {etat === "manque" && <span className="erreur">Choisissez d’abord {d ? "votre bonnet" : b ? "votre tour de dos" : "votre tour de dos et votre bonnet"}.</span>}
             {etat === "stock" && <span className="erreur">Tout le stock de cette taille est déjà dans votre panier.</span>}
@@ -75,7 +76,7 @@ export function Fiche(p: Props) {
         </div>
         <dl className="faits"><div><dt>Bonnet</dt><dd>{p.bonnet}</dd></div><div><dt>Armature</dt><dd>{p.armature}</dd></div><div><dt>Livraison</dt><dd>7 à 15 jours en France</dd></div><div><dt>Retours</dt><dd>14 jours, à vos frais</dd></div></dl>
       </div>
-      <div className={`collant${collant ? " collant--oui" : ""}`} inert={!collant}><p><b>{p.nom}</b>{eur(p.prix)}</p>{etat === "ajoute" ? <a className="btn" href="/panier">Voir le panier</a> : <button type="button" className="btn" onClick={ajouter}>{choisie ? `Ajouter en ${choisie[0]}` : "Choisir ma taille"}</button>}</div>
+      <div className={`collant${collant ? " collant--oui" : ""}`} inert={!collant}><p><b>{p.nom}</b>{eur(p.prix)}</p>{etat === "ajoute" ? <a className="btn" href="/panier">Voir le panier</a> : <button type="button" className="btn" disabled={!venteOuverte} onClick={ajouter}>{venteOuverte ? choisie ? `Ajouter en ${choisie[0]}` : "Choisir ma taille" : BIENTOT}</button>}</div>
       {p.children}
     </>
   );

@@ -57,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Vitrine sur mesure : seules ses pages existent, celles du modèle répondraient 404.
   if (store.front?.sitemapPaths) {
     return [
-      ...store.front.sitemapPaths.map((path) => ({ url: `${origin}${path}`, lastModified: now })),
+      ...store.front.sitemapPaths.map((path) => ({ url: `${origin}${path}` })),
       ...products.map((p) => ({ url: `${origin}/produit/${p.slug}`, lastModified: p.updatedAt })),
     ];
   }

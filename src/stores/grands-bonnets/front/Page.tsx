@@ -1,3 +1,4 @@
+import { venteOuverte } from "@/lib/vente";
 import type { ReactNode } from "react";
 import { cookies } from "next/headers";
 import { PARCOURIR } from "./contenus";
@@ -17,6 +18,7 @@ export default async function Page({ children, selecteur, initiale }: { children
   return (
     <>
       <a className="saut" href="#contenu">Aller au contenu</a>
+      {!venteOuverte && <p className="ouverture">Ouverture bientôt : les commandes ne sont pas encore ouvertes.</p>}
       <header className="tete"><div className="large">
         <a className="logo" href="/">Grands Bonnets</a>
         <nav aria-label="Rayons"><a href="/soutiens-gorge">Soutiens-gorge</a><a href="/sans-armature">Sans armature</a><a href="/guide-des-tailles">Prendre ses mesures</a></nav>

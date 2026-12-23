@@ -158,3 +158,6 @@ dl.infos>div{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:20px
  .prose h2{font-size:23px;margin-top:34px}.texte{padding-top:0}.calcul{padding:2px 16px 18px}
  .collant{position:fixed;inset:auto 0 0;z-index:6;background:#fff;border-top:1px solid var(--trait);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--m) calc(10px + env(safe-area-inset-bottom));transform:translateY(101%);visibility:hidden;transition:transform .22s ease-out,visibility .22s}.collant--oui{transform:none;visibility:visible}.collant p{line-height:1.3}.collant b{display:block;font-weight:600;color:var(--sapin)}.collant .btn{width:auto;min-height:48px;padding:0 24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Vente fermée */
+.ouverture{background:#f1f2f4;color:#1d1f23;font-size:14px;line-height:1.4;text-align:center;padding:8px 16px;margin:0}

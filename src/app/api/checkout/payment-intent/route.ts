@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { venteOuverte } from "@/lib/vente";
 import { randomUUID } from "crypto";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
@@ -59,6 +60,7 @@ const schema = z.object({
 });
 
 export async function POST(req: Request) {
+  if (!venteOuverte) return NextResponse.json({ error: "Les commandes ne sont pas encore ouvertes." }, { status: 403 });
   // Anti-abus : ~15 préparations de paiement / minute / IP (le tunnel peut en
   // légitimement enchaîner plusieurs si la cliente ajuste son panier).
   const ip = getClientIp(req.headers);
