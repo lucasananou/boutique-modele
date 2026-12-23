@@ -31,7 +31,7 @@ export default function Page({ children }: { children: ReactNode }) {
           <div><p className="titre4">Aide</p><ul><li><a href="/guide-des-tailles">Guide des tailles</a></li><li><a href="/livraison-retours">Livraison et retours</a></li><li><a href="/contact">Contact</a></li><li><a href="/retractation">Renoncer au contrat ici</a></li></ul></div>
           <div><p className="titre4">Informations</p><ul><li><a href="/mentions-legales">Mentions légales</a></li><li><a href="/cgv">Conditions de vente</a></li><li><a href="/confidentialite">Confidentialité</a></li></ul></div>
         </div>
-        <p className="fin">Les scènes de mariage sont créées par intelligence artificielle d’après nos modèles. Les photos des tenues sont celles des fabricants. Site en préproduction : les commandes sont des démonstrations, sans paiement ni envoi.</p>
+        <p className="fin">Les scènes de mariage sont créées par intelligence artificielle d’après nos modèles. Les photos des tenues sont celles des fabricants.</p>
       </footer>
     </>
   );

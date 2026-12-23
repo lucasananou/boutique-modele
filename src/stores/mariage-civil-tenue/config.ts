@@ -7,7 +7,7 @@ import { translations } from "./translations";
 import { pages } from "./pages";
 
 /*
- * Mariage civil (mariage-civil-tenue.fr, domaine à acheter après accord de Lucas).
+ * Mariage civil (tenue-mariage-civil.fr).
  * Référence complète et commentée : src/stores/types.ts.
  */
 export const config: StoreConfig = {
@@ -38,7 +38,7 @@ export const config: StoreConfig = {
     },
     contact: {
       phone: "",
-      email: "contact@mariage-civil-tenue.fr",
+      email: "contact@tenue-mariage-civil.fr",
       address: { street: "", zip: "", city: "", country: "France" },
     },
     social: { instagram: "", pinterest: "" },
@@ -58,7 +58,7 @@ export const config: StoreConfig = {
     capital: "100 000 AED",
     address: "Office C1-1F-SF10271, Ajman Free Zone C1 Building, Ajman Free Zone, Ajman, Émirats arabes unis",
     director: "Lucas Rémi Kevin Ananou, gérant",
-    email: "contact@mariage-civil-tenue.fr",
+    email: "contact@tenue-mariage-civil.fr",
   },
 
   hosting: {
@@ -70,9 +70,9 @@ export const config: StoreConfig = {
   // Médiateur de la consommation (obligatoire pour vendre en France) : à désigner avant la vente.
   mediator: null,
 
-  domains: { primary: "mariage-civil-tenue.fr", intl: "" },
+  domains: { primary: "tenue-mariage-civil.fr", intl: "" },
 
-  emailFromFallback: "Mariage Civil <commandes@mariage-civil-tenue.fr>",
+  emailFromFallback: "Mariage Civil <commandes@tenue-mariage-civil.fr>",
 
   orders: { prefix: "MCT" },
 
