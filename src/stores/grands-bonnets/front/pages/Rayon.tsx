@@ -1,9 +1,11 @@
 import type { SearchParams } from "@/stores/front";
-import { breadcrumbLd, itemListLd } from "@/lib/jsonld";
+import { itemListLd } from "@/lib/jsonld";
 import { requestOrigin } from "@/lib/site";
 import Page, { maTaille } from "../Page";
-import { Insecable, Ld } from "../blocs";
+import { Fil, Insecable, Ld, type Etape } from "../blocs";
 import { cartes, modelesEnVente } from "../catalog";
+import { Chiffres, Texte } from "../complements";
+import { Conseils, FilLd } from "../conseils";
 import { COULEURS, PARCOURIR, TOUS, TYPES, type Rayon as R } from "../contenus";
 import { BONNETS, DOS, dessous, ecrire, europe, lireTaille, poitrine } from "../tailles";
 import { RayonOutil } from "../Selection";
@@ -28,22 +30,34 @@ function Tableau({ r, nb }: { r: R; nb: Record<string, number> }) {
     <tbody><tr><th scope="row">Dessous</th>{r.f.dos.map((d) => <td key={d}>{dessous(d).join(" à ")}</td>)}</tr>{BONNETS.filter((b) => r.f.dos!.some((d) => nb[d + b])).map((b) => <tr key={b}><th scope="row">{b}</th>{r.f.dos!.map((d) => <td key={d}>{nb[d + b] ? poitrine(d, b).join(" à ") : "–"}</td>)}</tr>)}</tbody></table><p className="tableau__note">En centimètres. Un tiret : aucun modèle dans cette taille pour le moment.</p></div>;
 }
 
+/* Trois conseils par rayon. */
+const CONV = "taille-soutien-gorge-uk-us-france", REM = "soutien-gorge-qui-remonte-dans-le-dos", BAI = "soutien-gorge-qui-baille", ARM = "soutien-gorge-avec-ou-sans-armature", MOU = "bonnet-moule-mousse-ou-souple";
+const LIRE: Record<string, string[]> = {
+  "soutiens-gorge": [CONV, REM, MOU], "sans-armature": [ARM, REM, MOU], "soutiens-gorge-souples": [MOU, BAI, ARM], "soutiens-gorge-mousse-fine": [MOU, BAI, CONV], "soutiens-gorge-rembourres": [MOU, BAI, ARM],
+  "soutiens-gorge-noirs": [MOU, ARM, REM], "soutiens-gorge-blancs": [MOU, BAI, CONV], "soutiens-gorge-chair": [MOU, BAI, ARM], "soutiens-gorge-couleur": [BAI, CONV, REM],
+  "bonnet-f": [CONV, BAI, ARM], "bonnet-g": [CONV, REM, ARM], "bonnet-h": [CONV, REM, MOU], "bonnet-i": [CONV, ARM, BAI], "bonnet-j": [ARM, CONV, BAI], "bonnet-k": [CONV, MOU, REM], "bonnet-l": [MOU, CONV, BAI], "bonnet-m": [CONV, MOU, BAI],
+  "petit-dos-grand-bonnet": [REM, CONV, BAI], "dos-105-a-120": [REM, ARM, CONV], dentelle: [BAI, MOU, ARM], "bretelles-larges": [REM, ARM, BAI], coton: [ARM, MOU, BAI], "moins-de-60-euros": [ARM, CONV, REM],
+};
+
 export default async function Rayon({ r, sp }: { r: R; sp: SearchParams }) {
   const [tout, gardee, origin] = await Promise.all([modelesEnVente(), maTaille(), requestOrigin()]);
   const taille = ecrire(lireTaille(un(sp.taille))) || gardee;
   const liste = cartes(tout, r.f);
-  const tableau = r.f.bonnet || r.f.dos;
+  const tableau = r.f.bonnet || r.f.dos, chemin = `/${r.slug}`;
+  const etapes: Etape[] = r === TOUS ? [["Soutiens-gorge", chemin]] : [["Soutiens-gorge", `/${TOUS.slug}`], [r.nom, chemin]];
+  const { "@context": _, ...items } = itemListLd(liste.map((m) => ({ slug: m.s, name: `${m.n}, ${m.ty.toLowerCase()}` })), origin, 60);
   return (
     <Page selecteur initiale={taille}>
-      <Ld data={breadcrumbLd([{ name: "Accueil", path: "/" }, ...(r === TOUS ? [] : [{ name: TOUS.nom, path: `/${TOUS.slug}` }]), { name: r.nom, path: `/${r.slug}` }], origin)} />
-      <Ld data={itemListLd(liste.map((m) => ({ slug: m.s, name: `${m.n}, ${m.ty.toLowerCase()}` })), origin, 60)} />
+      <Ld data={{ "@context": "https://schema.org", "@type": "CollectionPage", "@id": `${origin}${chemin}`, url: `${origin}${chemin}`, name: r.titre, description: r.description, inLanguage: "fr-FR", isPartOf: { "@id": `${origin}/#site` }, mainEntity: items }} />
+      <FilLd etapes={etapes} />
       <RayonOutil cartes={liste} initiale={taille} f={r.f} choix={{ type: r.f.type ? null : parmi(un(sp.type), TYPES), couleur: r.f.couleur ? null : parmi(un(sp.couleur), COULEURS), tri: ["prix", "prix-desc"].includes(un(sp.tri)) ? un(sp.tri) : "" }}
-        entete={<div className="reglage__titre"><h1><Insecable t={r.titre} /></h1><p>{r.texte}</p></div>} />
+        entete={<div className="reglage__titre"><Fil etapes={etapes} /><h1><Insecable t={r.titre} /></h1><p>{r.texte}</p></div>} />
       <section className="apres"><div className="large">
-        <div className="apres__texte"><h2>{r.suite}</h2>{r.detail.map((p) => <p key={p}>{p}</p>)}<p><a className="lien" href="/guide-des-tailles">Lire le guide des tailles</a></p></div>
-        {tableau ? <Tableau r={r} nb={parTaille(tout)} /> : <Parcourir actif={r.slug} />}
-        {tableau && <Parcourir actif={r.slug} />}
+        <div className="apres__texte"><Texte slug={r.slug} liste={tout.filter((m) => liste.some((x) => x.s === m.slug))} tout={tout} /></div>
+        {tableau ? <div><h2>{r.f.bonnet ? `Le bonnet ${r.f.bonnet} en centimètres` : "Les tailles en centimètres"}</h2><Tableau r={r} nb={parTaille(tout)} /><p className="tableau__note"><a href="/guide-des-tailles">Lire le guide des tailles</a></p></div> : <Chiffres liste={tout.filter((m) => liste.some((x) => x.s === m.slug))} />}
+        <Parcourir actif={r.slug} />
       </div></section>
+      <Conseils slugs={LIRE[r.slug]} />
     </Page>
   );
 }

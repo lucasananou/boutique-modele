@@ -47,7 +47,24 @@ export function gamme(t: string[]): string {
 }
 export const minus = (src: string) => src.replace(/\.webp$/, "-s.webp");
 
+/** Toutes les tailles en vente d'un modèle, couleurs confondues. */
+export const taillesDe = (m: Modele) => [...new Set(m.couleurs.flatMap((c) => c.tailles.map((t) => t[0])))];
+export const info = (m: Modele, l: string) => m.infos.find((x) => x[0] === l)?.[1] ?? "";
+/** Part la plus haute d'une fibre dans la composition annoncée. */
+export const fibre = (m: Modele, nom: string) => Math.max(0, ...m.infos.filter(([l]) => l.startsWith("Composition")).map(([, v]) => Number(v.match(new RegExp(`(\\d+) % ${nom}`))?.[1] ?? 0)));
+
+/* Rayons « détail ». Dentelle et doublure en coton : relevées une à une dans les fiches du fabricant le 23/12/2026. */
+const DENTELLE = ["Ronce", "Anémone", "Fougère", "Ombelle", "Ardoise", "Liseron", "Églantine", "Sapin", "Tilleul", "Chêne", "Myrtille", "Pivoine", "Noisetier", "Pétale", "Dahlia", "Châtaigne", "Bruyère", "Jasmin", "Lavande", "Glycine", "Mûrier", "Réglisse", "Camélia"];
+const DOUBLES_COTON = ["Églantine", "Cèdre", "Edelweiss", "Pêcher", "Bruyère", "Jasmin", "Laurier", "Mûrier"];
+export const DETAILS: Record<string, (m: Modele) => boolean> = {
+  dentelle: (m) => DENTELLE.includes(m.nom),
+  "bretelles-larges": (m) => /^Larges/.test(info(m, "Bretelles")) || m.nom === "Camélia",
+  coton: (m) => fibre(m, "coton") >= 18 || DOUBLES_COTON.includes(m.nom),
+  "moins-de-60": (m) => m.prix < 6000,
+};
+
 export function versCarte(m: Modele, f: Filtre = {}): CarteM | null {
+  if (f.detail && !DETAILS[f.detail](m)) return null;
   if (f.type && (f.type === "sans" ? !m.sans : m.coque !== f.type)) return null;
   const c = m.couleurs.filter((x) => !f.couleur || x.fam === f.couleur).map((x) => ({
     n: x.nom, k: x.cle, h: x.hex, g: x.fam, i: x.photos.filter((p) => !p.ia).slice(0, 2).map((p) => p.src),
@@ -55,4 +72,9 @@ export function versCarte(m: Modele, f: Filtre = {}): CarteM | null {
   })).filter((x) => x.t.length);
   return c.length ? { s: m.slug, n: m.nom, ty: m.type, p: m.prix, co: m.coque, sa: m.sans, r: gamme(c.flatMap((x) => x.t)), c } : null;
 }
-export const cartes = (l: Modele[], f: Filtre = {}) => l.flatMap((m) => versCarte(m, f) ?? []);
+export const cartes = (l: Modele[], f: Filtre = {}) => {
+  const c = l.flatMap((m) => versCarte(m, f) ?? []);
+  // Rayon d'un bonnet : d'abord les modèles qui y couvrent le plus de tours de dos.
+  const n = (x: CarteM) => new Set(x.c.flatMap((y) => y.t)).size;
+  return f.bonnet ? c.sort((a, b) => n(b) - n(a)) : c;
+};

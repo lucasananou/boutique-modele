@@ -9,4 +9,5 @@ const serif = localFont({ src: "./Rubik.woff2", variable: "--font-serif-src", we
 const sans = localFont({ src: "./Rubik.woff2", variable: "--font-sans-src", weight: "400 700", display: "swap" });
 const hebrew = Noto_Sans_Hebrew({ variable: "--font-hebrew-src", subsets: ["hebrew"], display: "swap", preload: false });
 
-export const fontVariables = `${serif.variable} ${sans.variable} ${hebrew.variable}`;
+// Le sitemap importe la vitrine depuis une route : next/font/local n'y est pas chargé, d'où le `?.`.
+export const fontVariables = [serif, sans, hebrew].map((f) => f?.variable ?? "").join(" ").trim();

@@ -5,7 +5,7 @@ import { hostProfile, intlIndexable } from "@/lib/domains";
 import { defaultLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { categoryHref } from "@/lib/categories";
 import { getArticles, getLandings } from "@/lib/pages";
-import { store } from "@/stores";
+import { front } from "@/stores/current-front";
 
 /**
  * Un sitemap par domaine : chacun ne liste QUE ses propres URLs.
@@ -40,6 +40,11 @@ const staticPaths: { path: string; priority: number; freq: MetadataRoute.Sitemap
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Vitrine sur mesure : elle seule connaît ses pages (les chemins du modèle y répondent 404).
+  if (front?.sitemap) {
+    const [origin, entries] = await Promise.all([requestOrigin(), front.sitemap()]);
+    return entries.map((e) => ({ url: `${origin}${e.path}`, ...(e.lastModified ? { lastModified: e.lastModified } : {}) }));
+  }
   const [origin, products, categories, collections, articles, landings] = await Promise.all([
     requestOrigin(),
     prisma.product.findMany({
@@ -53,14 +58,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const now = new Date();
-
-  // Vitrine sur mesure : seules ses pages existent, celles du modèle répondraient 404.
-  if (store.front?.sitemapPaths) {
-    return [
-      ...store.front.sitemapPaths.map((path) => ({ url: `${origin}${path}` })),
-      ...products.map((p) => ({ url: `${origin}/produit/${p.slug}`, lastModified: p.updatedAt })),
-    ];
-  }
 
   // Seules les URLs CANONIQUES (jamais d'URL filtrée avec query params).
   const entries: CanonicalEntry[] = [

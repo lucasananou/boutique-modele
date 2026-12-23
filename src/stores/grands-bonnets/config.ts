@@ -4,10 +4,9 @@ import { nav } from "./nav";
 import { redirects } from "./redirects";
 import { translations } from "./translations";
 import { pages } from "./pages";
-import { RAYONS } from "./front/contenus";
 
 /*
- * Grands Bonnets (grands-bonnets.fr, domaine à acheter après accord de Lucas).
+ * Grands Bonnets (grands-bonnets.fr).
  * Référence complète et commentée : src/stores/types.ts.
  */
 export const config: StoreConfig = {
@@ -104,7 +103,6 @@ export const config: StoreConfig = {
       manageSubscription: "/compte",
     },
     passthrough: [],
-    sitemapPaths: ["/", ...RAYONS.map((r) => `/${r.slug}`), "/guide-des-tailles", "/livraison-retours", "/contact", "/mentions-legales", "/cgv", "/confidentialite"],
   },
 
   promos: { cartRecoveryCode: "PANIER10", cartRecoveryPercent: 10 },

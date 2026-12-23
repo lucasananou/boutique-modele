@@ -56,7 +56,7 @@ export function Fiche(p: Props) {
           <h1>{p.nom}<span>{p.type}</span></h1>
           <p className="panneau__prix">{eur(p.prix)}<small>{p.port}</small></p>
           <p className="panneau__court">{p.court}</p>
-          {p.couleurs.length > 1 ? <fieldset className="teintes"><legend>Couleur : <span>{c.nom}</span></legend><div>{p.couleurs.map((x, i) => <button key={x.cle} type="button" aria-pressed={i === rang} aria-label={x.nom} data-c={x.cle} onClick={() => couleur(i)}><img src={petite(x.photos[0].src)} alt="" width={64} height={80} /></button>)}</div></fieldset> : <p className="panneau__teinte"><b>Couleur</b> : {c.nom}</p>}
+          {p.couleurs.length > 1 ? <fieldset className="teintes"><legend>Couleur : <span>{c.nom}</span></legend><div>{p.couleurs.map((x, i) => <button key={x.cle} type="button" aria-pressed={i === rang} aria-label={x.nom} data-c={x.cle} onClick={() => couleur(i)}><img src={petite(x.photos[0].src)} alt={x.nom} width={64} height={80} /></button>)}</div></fieldset> : <p className="panneau__teinte"><b>Couleur</b> : {c.nom}</p>}
           <div id="taille">
             <Touches genre="dos" titre="Votre tour de dos" valeur={d} existe={(v) => va(T, v)} onChoix={(v) => pose({ d: v, b: mienne.b })} />
             <Touches genre="bon" titre="Votre bonnet" valeur={b} existe={(v) => va(T, d, v)} onChoix={(v) => pose({ d: d ?? null, b: v })} />

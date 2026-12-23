@@ -44,7 +44,7 @@ export function AccueilOutil({ cartes, initiale, figure, port }: { cartes: Carte
     <>
       <section className="outil" id="taille"><div className="large">
         <div className="choix">
-          <h1>Trouvez votre taille, du F au M</h1>
+          <h1>Soutien-gorge grand bonnet, du F au M</h1>
           <Touches genre="dos" titre="Votre tour de dos" valeur={t.d} existe={(v) => existe(v, t.b)} onChoix={(d) => pose({ ...t, d })} />
           <Touches genre="bon" titre="Votre bonnet" valeur={t.b} existe={(v) => existe(t.d, v)} onChoix={(b) => pose({ ...t, b })} />
           <p className="bilan" id="bilan" aria-live="polite"><Bilan t={t} vide="Choisissez votre taille : seuls les modèles disponibles restent affichés." /></p>
@@ -103,7 +103,7 @@ export function RayonOutil({ cartes, initiale, choix, f: fixe, entete }: { carte
         </div>
         <p className="bilan" aria-live="polite"><Bilan t={t} vide="Votre taille reste en mémoire d’une page à l’autre." />{autre && <> <a className="lien" href="/soutiens-gorge">Voir les modèles en {autre}, votre taille</a></>}</p>
       </div></section>
-      <section className="modeles modeles--rayon large" id="modeles">
+      <section className="modeles modeles--rayon large" id="modeles"><h2 className="vh">Les modèles</h2>
         <div className="tri"><p role="status"><b id="titre">{intitule(n, t, "")}</b>{(oui || f.type || f.couleur) && <button type="button" className="lien" id="efface" onClick={effacer}>Tout effacer</button>}</p>
           <label>Trier <select value={f.tri} onChange={(e) => appliquer({ ...f, tri: e.target.value })}><option value="">Notre sélection</option><option value="prix">Prix croissant</option><option value="prix-desc">Prix décroissant</option></select></label></div>
         <div className="groupes">{groupe("type", "Type", TYPES)}{groupe("couleur", "Couleur", COULEURS)}</div>
