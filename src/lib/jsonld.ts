@@ -1,29 +1,25 @@
-import { venteOuverte } from "@/lib/vente";
 import type { Product } from "@/lib/types";
 import { brand } from "@/lib/brand";
 import { siteUrl, absoluteUrl } from "@/lib/site";
 import { store } from "@/stores";
+import { venteOuverte } from "@/lib/vente";
 
 /** Données structurées Organization (injectées globalement). */
 export function organizationLd(origin: string = siteUrl) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: brand.legalName,
-    alternateName: brand.name,
+    "@id": `${origin}/#organisation`,
+    name: brand.name,
+    // Vendeur réel, tel qu'affiché dans les mentions légales.
+    legalName: (store.seller?.name ?? brand.legalName),
     url: origin,
-    // logo: à ajouter quand un asset logo (PNG/JPG) sera fourni par le client.
+    logo: `${origin}/stores/${store.id}/logo.png`,
     email: brand.contact.email,
-    telephone: brand.contact.phone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: brand.contact.address.street,
-      postalCode: brand.contact.address.zip,
-      addressLocality: brand.contact.address.city,
-      addressCountry: store.commerce.country,
-    },
+    ...(brand.contact.phone ? { telephone: brand.contact.phone } : {}),
+    ...(store.seller ? { address: store.seller.address } : {}),
     hasMerchantReturnPolicy: merchantReturnPolicyLd(),
-    sameAs: [brand.social.instagram, brand.social.pinterest].filter(Boolean),
+    ...([brand.social.instagram, brand.social.pinterest].some(Boolean) ? { sameAs: [brand.social.instagram, brand.social.pinterest].filter(Boolean) } : {}),
   };
 }
 
@@ -32,6 +28,8 @@ export function websiteLd(origin: string = siteUrl) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${origin}/#site`,
+    publisher: { "@id": `${origin}/#organisation` },
     name: brand.name,
     url: origin,
     inLanguage: "fr-FR",
@@ -55,19 +53,19 @@ export function productLd(product: Product, origin: string = siteUrl) {
     ...(image.length ? { image } : {}),
     brand: { "@type": "Brand", name: brand.name },
     category: product.categoryName,
-    material: product.materialLabel || product.materials.join(", "),
+    ...(product.materialLabel || product.materials.length ? { material: product.materialLabel || product.materials.join(", ") } : {}),
     offers: {
       "@type": "Offer",
       "@id": absoluteUrl(`/produit/${product.slug}#offer`, origin),
       url: absoluteUrl(`/produit/${product.slug}`, origin),
       priceCurrency: brand.currency,
       price: (product.price / 100).toFixed(2),
-      priceValidUntil: `${new Date().getFullYear()}-12-31`,
       itemCondition: "https://schema.org/NewCondition",
+      // Jamais « InStock » tant que la vente n'est pas ouverte (src/lib/vente.ts).
       availability: venteOuverte && product.inStock
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
-      seller: { "@type": "Organization", name: brand.legalName },
+      seller: { "@type": "Organization", name: (store.seller?.name ?? brand.legalName) },
       shippingDetails: shippingDetailsLd(),
       hasMerchantReturnPolicy: merchantReturnPolicyLd(),
     },
@@ -84,7 +82,7 @@ function merchantReturnPolicyLd() {
     returnMethod: "https://schema.org/ReturnByMail",
     returnFees: store.commerce.freeReturns
       ? "https://schema.org/FreeReturn"
-      : "https://schema.org/ReturnShippingFees",
+      : "https://schema.org/ReturnFeesCustomerResponsibility",
   };
 }
 
@@ -92,6 +90,8 @@ function merchantReturnPolicyLd() {
 function shippingDetailsLd() {
   return {
     "@type": "OfferShippingDetails",
+    // Livraison comprise dans le prix affiché.
+    shippingRate: { "@type": "MonetaryAmount", value: "0", currency: brand.currency },
     shippingDestination: {
       "@type": "DefinedRegion",
       addressCountry: store.commerce.country,

@@ -76,6 +76,7 @@ export function Grille({ tenues, initial }: { tenues: CarteTenue[]; initial: Cho
           <p role="status">{modeles(liste.length)}</p>
           <label>Trier <select value={f.tri} onChange={(e) => appliquer({ ...f, tri: e.target.value })}><option value="">Notre sélection</option><option value="prix">Prix croissant</option><option value="prix-desc">Prix décroissant</option></select></label>
         </div>
+        <h2 className="vh">Les modèles</h2>
         {liste.length ? <ul className="grille grille--3">{liste.map((t, i) => <Carte key={t.slug} t={t} tot={i < 3} large />)}</ul>
           : <div className="vide"><p>Aucune tenue ne réunit tous ces choix.</p><button type="button" className="btn" onClick={effacer}>Effacer les filtres</button></div>}
       </div>

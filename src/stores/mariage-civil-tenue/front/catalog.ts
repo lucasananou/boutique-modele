@@ -41,3 +41,25 @@ function versTenue(p: Product): Tenue {
 
 export const tenues = cache(async (): Promise<Tenue[]> => (await getAllProducts("fr")).map(versTenue).filter((t) => t.tailles.length > 0 && t.images.length > 0));
 export const versCarte = (t: Tenue): CarteTenue => ({ slug: t.slug, nom: t.nom, type: t.type, prix: t.prix, rayon: t.rayon, genre: t.genre, couleur: t.couleur, teinte: t.teinte, manches: t.manches, tailles: t.tailles.map((x) => x.taille), seul: t.seul, img: t.images[0].src, dos: t.images[1]?.src });
+
+/** Mesure du vêtement dans une taille, en cm (premier nombre quand la fiche en donne deux). */
+export function mesure(t: Tenue, taille: string, cle: "poitrine" | "taille" | "hanches" | "longueur"): number | null {
+  const m = t.mesures.find((x) => x.taille === taille)?.valeurs[cle]?.match(/^\d+(,\d+)?/);
+  return m ? Number(m[0].replace(",", ".")) : null;
+}
+/** Robes dont la longueur ne se compare pas aux autres : sans doute mesurée sous l'épaule, ou haut bouffant (Gisèle). Signalé sur la fiche. */
+const LONGUEUR_A_PART = ["Rebecca", "Corinne", "Frédérique", "Gisèle"];
+export const comparable = (t: Tenue) => !LONGUEUR_A_PART.includes(t.nom);
+/** Longueur en M depuis l'épaule, comparable d'une robe à l'autre. */
+export const longueurEpaule = (t: Tenue): number | null => (comparable(t) ? mesure(t, "M", "longueur") : null);
+export interface Bornes { min: number; max: number; tmin: Tenue; tmax: Tenue; n: number }
+export function bornes(liste: Tenue[], f: (t: Tenue) => number | null): Bornes | null {
+  const v = liste.flatMap((t) => { const x = f(t); return x === null ? [] : [{ x, t }]; }).sort((a, b) => a.x - b.x);
+  return v.length ? { min: v[0].x, max: v[v.length - 1].x, tmin: v[0].t, tmax: v[v.length - 1].t, n: v.length } : null;
+}
+/* Repères de corps, pieds nus, en cm : droites calculées le 23/12/2026 sur 1 986 femmes (ANSUR II). */
+export const epauleSol = (stature: number) => 0.8959 * stature - 9.36;
+export const tailleSol = (stature: number) => 0.7082 * stature - 17.31;
+/** Milieu de la rotule, mesuré depuis le haut de l'épaule. */
+export const epauleGenou = (stature: number) => epauleSol(stature) - (0.3414 * stature - 10.69);
+export const nombre = (n: number) => String(n).replace(".", ",");

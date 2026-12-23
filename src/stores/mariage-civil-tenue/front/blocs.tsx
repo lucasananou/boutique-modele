@@ -16,7 +16,7 @@ export function Carte({ t, tot, large }: { t: CarteTenue; tot?: boolean; large?:
   return (
     <li className="tenue">
       <a href={`/produit/${t.slug}`}>
-        <figure>{im(t.img, `${t.nom}, ${min(t.type)}, ${min(t.couleur)}`)}{t.dos && im(t.dos, "", true)}</figure>
+        <figure>{im(t.img, `${t.nom}, ${min(t.type)}, ${min(t.couleur)}`)}{t.dos && im(t.dos, `${t.nom}, ${min(t.couleur)}, autre vue`, true)}</figure>
         <div className="t">
           <h3>{t.nom}</h3><p className="prix">{t.prix / 100} €</p>
           <p className="type">{t.type}{t.seul && ` (${courtSeul(t.seul)})`}</p>
@@ -28,7 +28,10 @@ export function Carte({ t, tot, large }: { t: CarteTenue; tot?: boolean; large?:
 }
 
 /** Titre de page et ligne des rayons, comme la section « Nos tenues » de l'accueil. */
-export const Tetiere = ({ titre, texte, children }: { titre: string; texte?: ReactNode; children?: ReactNode }) => <div className="tetiere"><h1>{titre}</h1>{texte && <p>{texte}</p>}{children}</div>;
+export type Etape = [nom: string, chemin: string];
+/** Fil d'Ariane visible (les mêmes étapes sont dans FilLd). La dernière étape est la page affichée. */
+export const Fil = ({ etapes }: { etapes: Etape[] }) => <div className="fil" role="navigation" aria-label="Fil d’Ariane"><a href="/">Accueil</a>{etapes.map(([n, h], i) => (i === etapes.length - 1 ? <span key={h} aria-current="page">{n}</span> : <a key={h} href={h}>{n}</a>))}</div>;
+export const Tetiere = ({ titre, texte, fil, children }: { titre: string; texte?: ReactNode; fil?: Etape[]; children?: ReactNode }) => <div className="tetiere">{fil && <Fil etapes={fil} />}<h1>{titre}</h1>{texte && <p>{texte}</p>}{children}</div>;
 export const LigneRayons = ({ nb, total, actif }: { nb: Record<string, number>; total: number; actif: string }) => (
   <ul className="rayons">{[TOUTES, ...RAYONS].map((r) => <li key={r.slug}><a href={`/${r.slug}`} aria-current={r.slug === actif ? "page" : undefined}>{r.nom}<span>{r === TOUTES ? total : nb[r.slug] ?? 0}</span></a></li>)}</ul>
 );

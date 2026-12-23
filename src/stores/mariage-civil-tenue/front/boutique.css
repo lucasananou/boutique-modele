@@ -156,3 +156,25 @@ dl.infos>div{display:grid;grid-template-columns:minmax(110px,150px) 1fr;gap:20px
 
 /* Vente fermée */
 .ouverture{background:#f1f2f4;color:#1d1f23;font-size:14px;line-height:1.4;text-align:center;padding:8px 16px;margin:0}
+
+/* ---------- Conseils, textes de rayon, fil d'Ariane ---------- */
+.fil{flex-wrap:wrap;gap:4px 0}.fil>*+*::before,.fil a+a::before{content:"/";margin:0 8px}.tetiere .fil{margin-bottom:14px}.tetiere .fil+h1{margin-top:0}
+.vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.details__texte h2:not(:first-child){font-size:27px;margin-top:40px}
+.recit{background:var(--fond);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px clamp(36px,7vw,120px);padding:clamp(48px,5vw,76px) var(--m);align-items:start}
+.recit h2{font-size:27px;line-height:1.18;letter-spacing:-.015em}.recit h2:not(:first-child){margin-top:34px}.recit p{margin-top:12px;max-width:40em}.recit .puces{margin-top:16px}.recit .infos{margin-top:14px}.recit .infos>div{border-color:#cfd3db}
+.puces{display:grid;gap:12px;max-width:42em;padding-left:22px}ul.puces{list-style:disc}ol.puces{list-style:decimal}.puces li::marker{color:var(--bleu);font-weight:500}.puces strong,.art__texte strong{font-weight:500}
+.recit .puces a,.recit .liens a,.art__texte a{color:var(--bleu);text-decoration:underline;text-underline-offset:4px}.liens li{padding:5px 0}.recit .liens{margin-top:10px}
+.recit .lignes{margin-top:14px}.recit .lignes a{border-color:#cfd3db!important}.styles b{font-size:18px}
+.conseils{padding-bottom:clamp(48px,5vw,76px)}.fiches-lire{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 20px;padding:0 var(--m)}.fiches-lire img{aspect-ratio:3/2;object-fit:cover;background:var(--fond)}
+.fiches-lire h2,.fiches-lire h3{font-size:21px;font-weight:500;letter-spacing:-.01em;line-height:1.25;margin-top:14px;color:var(--bleu)}.fiches-lire p{color:var(--gris);font-size:16px;margin-top:5px}
+.art{padding:0 var(--m) clamp(48px,5vw,76px)}.art__tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(24px,2.6vw,40px) 0 clamp(36px,4vw,60px)}
+.art__tete .fil{margin-bottom:20px}.chapo{font-size:20px;margin:18px 0}.art__tete figcaption{font-size:15px;color:var(--gris);margin-top:10px}
+.art__corps{display:grid;grid-template-columns:272px minmax(0,740px);gap:clamp(28px,5vw,88px);border-top:1px solid var(--trait);padding-top:clamp(32px,3.6vw,54px)}
+.art aside{position:sticky;top:100px;align-self:start}.art aside p{font-weight:500;padding-bottom:8px}.art aside a{display:block;padding:10px 0;border-top:1px solid var(--trait);font-size:16px;line-height:1.35}
+.art__texte{font-size:18px;line-height:1.58}.art__section{scroll-margin-top:96px}.art__section+.art__section{margin-top:50px}.art__texte h2{font-size:29px;line-height:1.16;letter-spacing:-.018em}.art__texte p,.art__texte .puces,.art__texte .tableau{margin-top:16px}
+.art__texte table{font-size:16px;line-height:1.4}.art__texte td,.art__texte tbody th{vertical-align:top}.art__texte tbody th{white-space:normal;min-width:120px}
+.art__methode{margin-top:56px;padding-top:28px;border-top:1px solid var(--trait);font-size:16px;color:var(--gris)}.art__methode h2{font-size:21px;color:var(--encre)}
+.citees{border-top:1px solid var(--trait)}
+@media(hover:hover) and (pointer:fine){.fiches-lire a:hover h2,.fiches-lire a:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}.art aside a:hover{color:var(--bleu)}}
+@media(max-width:1100px){.art__corps{grid-template-columns:minmax(0,740px)}.art aside{position:static;background:var(--fond);padding:20px}}
+@media(max-width:760px){.recit,.art__tete{grid-template-columns:minmax(0,1fr)}.recit h2,.art__texte h2,.details__texte h2:not(:first-child){font-size:24px}.fiches-lire{grid-template-columns:minmax(0,1fr);gap:30px}.chapo{font-size:18px}.art__tete{padding-top:16px;gap:22px}.art__tete .fil{margin-bottom:14px}.art__texte{font-size:17px}.art__texte table{font-size:15px;min-width:430px}.art__section+.art__section{margin-top:42px}}
