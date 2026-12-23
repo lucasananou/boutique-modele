@@ -31,7 +31,8 @@ const nextConfig: NextConfig = {
   },
   // Redirections 301 propres à la boutique (anciennes URLs) : config boutique.
   async redirects() {
-    return store.redirects;
+    // 301/302 explicites (`permanent` donnerait 308/307).
+    return store.redirects.map(({ source, destination, permanent }) => ({ source, destination, statusCode: permanent ? 301 : 302 }));
   },
 };
 

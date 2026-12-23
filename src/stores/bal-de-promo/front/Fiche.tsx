@@ -43,7 +43,7 @@ export function Fiche(p: Props) {
   return (
     <>
       <div className={`fiche${c.images.length > 1 ? "" : " fiche--seule"}`}>
-        {c.images.length > 1 && <div className="vignettes">{c.images.map((im, i) => <button key={im.src} type="button" aria-label={`Photo ${i + 1}`} aria-current={i === vue || undefined} onClick={() => rail.current?.scrollTo({ left: i * rail.current.clientWidth, behavior: "instant" })}><img src={s(im.src)} alt="" width={480} height={720} /></button>)}</div>}
+        {c.images.length > 1 && <div className="vignettes">{c.images.map((im, i) => <button key={im.src} type="button" aria-label={`Photo ${i + 1}`} aria-current={i === vue || undefined} onClick={() => rail.current?.scrollTo({ left: i * rail.current.clientWidth, behavior: "instant" })}><img src={s(im.src)} alt={`${p.nom}, ${couleur.toLowerCase()}, vignette ${i + 1}`} width={480} height={720} /></button>)}</div>}
         <div className="photo">
           <div className="rail" ref={rail} tabIndex={0} aria-label={`Photos, ${couleur.toLowerCase()}`} onScroll={(e) => setVue(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
             {c.images.map((im, i) => <img key={im.src} src={im.src} srcSet={`${s(im.src)} 480w, ${im.src} 900w`} sizes="(max-width:760px) 100vw, 45vw" alt={im.alt} width={900} height={1350} loading={i ? "lazy" : "eager"} fetchPriority={i ? "auto" : "high"} />)}

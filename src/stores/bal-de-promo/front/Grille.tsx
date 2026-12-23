@@ -42,6 +42,7 @@ export function Grille({ robes, initial, couleur, longueurs }: { robes: CarteRob
         <p role="status">{liste.length} robe{liste.length > 1 ? "s" : ""}{actif && <button type="button" className="lien" onClick={() => appliquer({ couleur: [], taille: [], longueur: [], tri: f.tri })}>Tout effacer</button>}</p>
         <label>Trier <select value={f.tri} onChange={(e) => appliquer({ ...f, tri: e.target.value })}><option value="">Notre sélection</option><option value="prix">Prix croissant</option><option value="prix-desc">Prix décroissant</option></select></label>
       </div>
+      <h2 className="vh">Les modèles</h2>
       {liste.length ? <ul className="grille">{liste.map(({ r, c }, i) => <Carte key={r.slug} r={r} coloris={c.nom} tot={i < 4} />)}</ul>
         : <div className="vide"><p>Aucune robe ne réunit ces choix. Retire une taille ou une couleur.</p><button type="button" className="btn" onClick={() => appliquer({ couleur: [], taille: [], longueur: [], tri: f.tri })}>Tout effacer</button></div>}
     </>

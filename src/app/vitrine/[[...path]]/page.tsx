@@ -11,9 +11,10 @@ type Props = {
   searchParams: Promise<SearchParams>;
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { path = [] } = await params;
-  return front?.resolve(path)?.metadata ?? {};
+  const metadata = front?.resolve(path)?.metadata;
+  return (typeof metadata === "function" ? metadata({ searchParams: await searchParams }) : metadata) ?? {};
 }
 
 export default async function VitrinePage({ params, searchParams }: Props) {

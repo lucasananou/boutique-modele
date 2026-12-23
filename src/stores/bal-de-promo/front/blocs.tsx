@@ -16,7 +16,7 @@ export function Carte({ r, coloris, tot }: { r: CarteRobe; coloris?: string; tot
   return (
     <li className="robe">
       <a href={`/produit/${r.slug}${c === r.couleurs[0] ? "" : `?couleur=${encodeURIComponent(c.nom)}`}`}>
-        <figure>{im(c.img, `${r.nom}, ${r.type.toLowerCase()}, ${c.nom.toLowerCase()}`)}{c.dos && im(c.dos, "", true)}</figure>
+        <figure>{im(c.img, `${r.nom}, ${r.type.toLowerCase()}, ${c.nom.toLowerCase()}`)}{c.dos && im(c.dos, `${r.nom}, ${c.nom.toLowerCase()}, autre vue`, true)}</figure>
         <h3>{r.nom}</h3><p className="type">{r.type}</p><p className="prix">{r.prix / 100} €</p>
       </a>
       <ul className="teintes" aria-label="Couleurs">{vus.slice(0, 5).map((x) => <li key={x.nom}><Rond hex={x.hex} /><span>{x.nom}</span></li>)}{vus.length > 5 && <li className="plus">+{vus.length - 5}</li>}</ul>
@@ -24,6 +24,10 @@ export function Carte({ r, coloris, tot }: { r: CarteRobe; coloris?: string; tot
   );
 }
 
-/** Bandeau noir de titre, commun à toutes les pages sauf l'accueil et les fiches. */
-export const Bandeau = ({ titre, texte, children }: { titre: string; texte?: ReactNode; children?: ReactNode }) => <div className="bandeau"><h1>{titre}</h1>{texte && <p>{texte}</p>}{children}</div>;
+export type Etape = [nom: string, chemin: string];
+/** Fil d'Ariane visible (les mêmes étapes sont dans FilLd). La dernière étape est la page affichée. */
+export const Fil = ({ etapes }: { etapes: Etape[] }) => <div className="fil" role="navigation" aria-label="Fil d’Ariane"><a href="/">Accueil</a>{etapes.map(([n, h], i) => (i === etapes.length - 1 ? <span key={h} aria-current="page">{n}</span> : <a key={h} href={h}>{n}</a>))}</div>;
+
+/** Bandeau noir de titre, commun à toutes les pages sauf l'accueil, les fiches et les articles. */
+export const Bandeau = ({ titre, texte, fil, children }: { titre: string; texte?: ReactNode; fil?: Etape[]; children?: ReactNode }) => <div className="bandeau">{fil && <Fil etapes={fil} />}<h1>{titre}</h1>{texte && <p>{texte}</p>}{children}</div>;
 export const Ld = ({ data }: { data: unknown }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;

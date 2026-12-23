@@ -20,8 +20,13 @@ import type { ComponentType, ReactNode } from "react";
 
 export type SearchParams = Record<string, string | string[] | undefined>;
 
+export type FrontMetadata = Metadata | Promise<Metadata>;
+/** Entrée du sitemap ; lastModified seulement si la date est vraie. */
+export interface FrontSitemapEntry { path: string; lastModified?: string }
+
 export interface FrontRoute {
-  metadata?: Metadata | Promise<Metadata>;
+  /** Fonction : quand les métadonnées dépendent de l'adresse (pages filtrées en noindex). */
+  metadata?: FrontMetadata | ((props: { searchParams: SearchParams }) => FrontMetadata);
   render: (props: { searchParams: SearchParams }) => ReactNode | Promise<ReactNode>;
 }
 
@@ -34,6 +39,8 @@ export interface StoreFront {
   Layout: ComponentType<{ children: ReactNode }>;
   /** Page du chemin demandé (segments sans le préfixe /vitrine), ou null → 404. */
   resolve: (segments: string[]) => FrontRoute | null;
+  /** Pages publiques à déclarer dans le sitemap (sinon : pages du modèle). */
+  sitemap?: () => Promise<FrontSitemapEntry[]>;
   /** Page 404 de la vitrine. */
   NotFound: ComponentType;
   /** Métadonnées communes (titre par défaut, robots…). */

@@ -49,3 +49,19 @@ export const robes = cache(async (): Promise<Robe[]> => (await getAllProducts("f
 export const petite = (src: string) => src.replace(/\.webp$/, "-s.webp");
 export const euros = (c: number) => (c % 100 ? (c / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2 }) : String(c / 100)) + " €";
 export const versCarte = (r: Robe): CarteRobe => ({ slug: r.slug, nom: r.nom, type: r.type, prix: r.prix, rayon: r.rayon, couleurs: r.couleurs.map((c) => ({ nom: c.nom, hex: c.hex, famille: c.famille, tailles: c.tailles, img: c.images[0].src, dos: c.images[1]?.src })) });
+
+/** Mesure du vêtement dans une taille, en cm (borne basse d'une fourchette, devant de la robe pour « 87/102 »). */
+export function mesure(r: Robe, taille: string, cle: "poitrine" | "taille" | "hanches" | "longueur"): number | null {
+  const m = r.mesures.find((x) => x.taille === taille)?.valeurs[cle]?.match(/^\d+/);
+  return m ? Number(m[0]) : null;
+}
+export const longueur = (r: Robe): number | null => mesure(r, "M", "longueur");
+/** Longueur en M, comparable d'une robe à l'autre : celle que le fabricant mesure depuis l'épaule (les autres sont signalées sur la fiche). */
+export const longueurEpaule = (r: Robe): number | null => (r.noteLongueur ? null : longueur(r));
+export interface Bornes { min: number; max: number; rmin: Robe; rmax: Robe; n: number }
+export function bornes(liste: Robe[], f: (r: Robe) => number | null): Bornes | null {
+  const v = liste.flatMap((r) => { const x = f(r); return x === null ? [] : [{ x, r }]; }).sort((a, b) => a.x - b.x);
+  return v.length ? { min: v[0].x, max: v[v.length - 1].x, rmin: v[0].r, rmax: v[v.length - 1].r, n: v.length } : null;
+}
+/** Du haut de l'épaule au sol, pieds nus, en cm : droite calculée sur 1 986 femmes (ANSUR II), écart-type d'environ 1,5 cm. */
+export const epauleSol = (stature: number) => 0.8959 * stature - 9.36;
