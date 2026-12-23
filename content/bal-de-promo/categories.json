@@ -1,0 +1,5 @@
+[
+ {"slug":"robes-longues","name":"Robes longues","description":"Robes de bal de promo longues.","imageAlt":"Robe longue rouge à manches fleuries","imageSrc":"/stores/bal-de-promo/p/bouquet-rouge-1.webp","sortOrder":0,"urlSlug":"robes-longues","seoTitle":"Robe de bal de promo longue"},
+ {"slug":"robes-midi","name":"Robes midi","description":"Robes de bal de promo midi.","imageAlt":"Robe midi rouge à ourlet de fleurs","imageSrc":"/stores/bal-de-promo/p/coquelicot-rouge-1.webp","sortOrder":1,"urlSlug":"robes-midi","seoTitle":"Robe de bal de promo midi"},
+ {"slug":"robes-courtes","name":"Robes courtes","description":"Robes de bal de promo courtes.","imageAlt":"Robe courte lilas à manche pailletée","imageSrc":"/stores/bal-de-promo/p/disco-lilas-1.webp","sortOrder":2,"urlSlug":"robes-courtes","seoTitle":"Robe de bal de promo courte"}
+]

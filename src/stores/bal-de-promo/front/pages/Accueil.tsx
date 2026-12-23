@@ -1,0 +1,39 @@
+import Page from "../Page";
+import { Carte, IMG } from "../blocs";
+import { robes, versCarte } from "../catalog";
+import { COULEURS } from "../contenus";
+
+/* Maquette validée par Lucas le 23/12/2026. Sélection à la main : photos en pied, fond clair. */
+const MOMENT = ["Bouquet", "Cascade", "Slow", "Mirabelle", "Pivoine", "Éventail", "Minuit", "Gala"];
+const DANSE = ["Coquelicot", "Tango", "Comète", "Guimauve"];
+const COURTES = ["Disco", "Meringue", "Pop", "Frou-frou"];
+
+export default async function Accueil() {
+  const tout = await robes();
+  const choix = (noms: string[], tot?: boolean) => <ul className="grille">{noms.flatMap((n) => { const r = tout.find((x) => x.nom === n); return r ? [<Carte key={r.id} r={versCarte(r)} tot={tot} />] : []; })}</ul>;
+  const nb = (slug: string) => tout.filter((r) => r.rayon === slug).length;
+  const prix = tout.map((r) => r.prix / 100);
+  return (
+    <Page>
+      <div className="hero">
+        <picture><source media="(max-width:760px)" srcSet={`${IMG}duo.webp`} /><img src={`${IMG}arrivee.webp`} alt="Trois amies en robe de soirée arrivent au bal" width={2000} height={1333} fetchPriority="high" /></picture>
+        <div><h1>Ta robe pour le bal de promo</h1><p>{tout.length} modèles longs, midi et courts, de {Math.min(...prix)} à {Math.max(...prix)} €. Livraison offerte en France.</p><a className="btn" href="/robes">Voir les robes</a></div>
+      </div>
+      <section id="robes">
+        <div className="haut"><h2>Les robes du moment</h2><div className="onglets"><a href="/robes-longues">Longues ({nb("robes-longues")})</a><a href="/robes-midi">Midi ({nb("robes-midi")})</a><a href="/robes-courtes">Courtes ({nb("robes-courtes")})</a></div></div>
+        {choix(MOMENT, true)}
+        <p className="suite"><a className="btn contour" href="/robes">Voir les {tout.length} robes</a></p>
+      </section>
+      <section id="couleurs" className="gris"><div className="haut"><h2>Choisis ta couleur</h2></div>
+        <ul className="couleurs">{COULEURS.map((c) => <li key={c.slug}><a href={`/couleur/${c.slug}`}><img src={`${IMG}couleur-${c.slug}.webp`} alt={`Robe de bal, ${c.nom.toLowerCase()}`} width={560} height={560} loading="lazy" /><span><b>{c.nom}</b> {tout.filter((r) => r.familles.includes(c.slug)).length} robes</span></a></li>)}</ul>
+      </section>
+      <section className="scene"><img src={`${IMG}danse.webp`} alt="Robe longue en tulle fuchsia sur la piste de danse" width={2000} height={1333} loading="lazy" /><div><h2>Celles qui tournent bien</h2><p>Tulle, satin et jupes amples, pour danser du début à la fin.</p><a className="btn blanc" href="/jupes-amples">Voir les jupes amples</a></div></section>
+      <section>{choix(DANSE)}</section>
+      <section id="courtes" className="gris"><div className="haut"><h2>Plutôt courte&nbsp;?</h2><div className="onglets"><a href="/robes-courtes">Voir les {nb("robes-courtes")} robes courtes</a></div></div>{choix(COURTES)}</section>
+      <section id="tailles"><div className="haut"><h2>Trouve ta taille</h2></div>
+        <ul className="tailles">{["XS", "S", "M", "L", "XL", "XXL"].map((t) => <li key={t}><a href={`/robes?taille=${t}`}><b>{t}</b><span>{tout.filter((r) => r.tailles.includes(t)).length} robes</span></a></li>)}</ul>
+        <p className="note">Chaque fiche donne le tour de poitrine et le tour de taille en centimètres. Prends un mètre ruban et <a href="/guide-des-tailles">suis notre guide</a> avant de commander.</p>
+      </section>
+    </Page>
+  );
+}
