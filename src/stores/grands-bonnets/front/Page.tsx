@@ -39,7 +39,7 @@ export default async function Page({ children, selecteur, initiale }: { children
           <div><p className="titre4">Aide</p><ul><li><a href="/livraison-retours">Livraison et retours</a></li><li><a href="/contact">Contact</a></li><li><a href="/retractation">Renoncer au contrat ici</a></li></ul></div>
           <div><p className="titre4">Informations</p><ul><li><a href="/mentions-legales">Mentions légales</a></li><li><a href="/cgv">Conditions de vente</a></li><li><a href="/confidentialite">Confidentialité</a></li></ul></div>
         </div>
-        <p className="fin">Les images sans mannequin sont créées par intelligence artificielle d’après nos modèles. Les photos portées sont celles des fabricants. Tailles françaises : le fabricant écrit la taille européenne (90F = 75F). Site en préproduction : les commandes sont des démonstrations, sans paiement ni envoi.</p>
+        <p className="fin">Les images sans mannequin sont créées par intelligence artificielle d’après nos modèles. Les photos portées sont celles des fabricants. Tailles françaises : le fabricant écrit la taille européenne (90F = 75F).</p>
       </div></footer>
     </>
   );
