@@ -1,3 +1,4 @@
+import { RAYONS } from "./front/contenus";
 import type { StoreConfig } from "../types";
 import { images } from "./images";
 import { nav } from "./nav";
@@ -100,6 +101,7 @@ export const config: StoreConfig = {
       manageSubscription: "/compte",
     },
     passthrough: [],
+    sitemapPaths: ["/", "/tenues", "/robes", ...RAYONS.map((r) => `/${r.slug}`), "/manches", "/guide-des-tailles", "/livraison-retours", "/contact", "/mentions-legales", "/cgv", "/confidentialite"],
   },
 
   promos: { cartRecoveryCode: "PANIER10", cartRecoveryPercent: 10 },

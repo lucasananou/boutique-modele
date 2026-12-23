@@ -1,3 +1,4 @@
+import { venteOuverte } from "@/lib/vente";
 import type { Product } from "@/lib/types";
 import { brand } from "@/lib/brand";
 import { siteUrl, absoluteUrl } from "@/lib/site";
@@ -63,7 +64,7 @@ export function productLd(product: Product, origin: string = siteUrl) {
       price: (product.price / 100).toFixed(2),
       priceValidUntil: `${new Date().getFullYear()}-12-31`,
       itemCondition: "https://schema.org/NewCondition",
-      availability: product.inStock
+      availability: venteOuverte && product.inStock
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
       seller: { "@type": "Organization", name: brand.legalName },

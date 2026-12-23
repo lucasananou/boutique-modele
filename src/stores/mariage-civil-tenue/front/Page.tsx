@@ -1,3 +1,4 @@
+import { venteOuverte } from "@/lib/vente";
 import type { ReactNode } from "react";
 import { RAYONS } from "./contenus";
 import { PanierLien } from "./panier";
@@ -8,6 +9,7 @@ export default function Page({ children }: { children: ReactNode }) {
   return (
     <>
       <a className="saut" href="#contenu">Aller au contenu</a>
+      {!venteOuverte && <p className="ouverture">Ouverture bientôt : les commandes ne sont pas encore ouvertes.</p>}
       <header className="tete">
         <a className="logo" href="/">Mariage Civil</a>
         <nav aria-label="Rayons">{NAV.map(([h, n]) => <a key={h} href={h}>{n}</a>)}</nav>

@@ -1,5 +1,6 @@
 "use client";
 
+import { BIENTOT, venteOuverte } from "@/lib/vente";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Mesure, Photo, Taille } from "./catalog";
 import { addLine, eur } from "./cart";
@@ -52,7 +53,7 @@ export function Fiche(p: Props) {
             <div className="carres">{p.tailles.map((x) => <label key={x.id}><input type="radio" name="taille" value={x.taille} checked={taille === x.taille} onChange={() => { setTaille(x.taille); setEtat(""); }} /><span>{x.taille}</span></label>)}</div>
             <p className="choix__mesures" aria-live="polite">{m ? Object.entries(m).map(([k, v]) => `${k} ${v}`).join(", ") + " cm" : taille ? `Mesures de la taille ${taille} non communiquées par le fabricant.` : "Choisissez une taille pour voir ses mesures."}</p>
           </fieldset>
-          <button type="button" className="btn choix__btn" ref={bouton} onClick={ajouter}>Ajouter au panier</button>
+          <button type="button" className="btn choix__btn" ref={bouton} disabled={!venteOuverte} onClick={ajouter}>{venteOuverte ? "Ajouter au panier" : BIENTOT}</button>
           <p className="etat" role="status">
             {etat === "manque" && <span className="erreur">Choisissez d’abord votre taille.</span>}
             {etat === "ajoute" && <>Ajouté : {p.nom}, taille {taille}. <a href="/panier">Voir le panier</a></>}
@@ -60,7 +61,7 @@ export function Fiche(p: Props) {
           <ul className="garanties"><li>Livraison offerte en France, 7 à 15 jours</li><li>14 jours pour changer d’avis, retour à vos frais</li></ul>
         </div>
       </div>
-      <div className={`barre${barre ? " barre--oui" : ""}`} inert={!barre}><p><b>{p.nom}</b>{eur(prix)}</p>{etat === "ajoute" ? <a className="btn" href="/panier">Voir le panier</a> : <button type="button" className="btn" onClick={ajouter}>{taille ? `Ajouter en ${taille}` : "Choisir ma taille"}</button>}</div>
+      <div className={`barre${barre ? " barre--oui" : ""}`} inert={!barre}><p><b>{p.nom}</b>{eur(prix)}</p>{etat === "ajoute" ? <a className="btn" href="/panier">Voir le panier</a> : <button type="button" className="btn" disabled={!venteOuverte} onClick={ajouter}>{venteOuverte ? taille ? `Ajouter en ${taille}` : "Choisir ma taille" : BIENTOT}</button>}</div>
       {p.children}
     </>
   );
