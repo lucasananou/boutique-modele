@@ -4,6 +4,7 @@ import { requestOrigin } from "@/lib/site";
 import { hostProfile, intlIndexable } from "@/lib/domains";
 import { defaultLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { categoryHref } from "@/lib/categories";
+import { store } from "@/stores";
 import { getArticles, getLandings } from "@/lib/pages";
 
 /**
@@ -52,6 +53,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const now = new Date();
+
+  // Vitrine sur mesure : seules ses pages existent, celles du modèle répondraient 404.
+  if (store.front?.sitemapPaths) {
+    return [
+      ...store.front.sitemapPaths.map((path) => ({ url: `${origin}${path}` })),
+      ...products.map((p) => ({ url: `${origin}/produit/${p.slug}`, lastModified: p.updatedAt })),
+    ];
+  }
 
   // Seules les URLs CANONIQUES (jamais d'URL filtrée avec query params).
   const entries: CanonicalEntry[] = [

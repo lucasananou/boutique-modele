@@ -1,3 +1,4 @@
+import { venteOuverte } from "@/lib/vente";
 import type { ReactNode } from "react";
 import { Rond } from "./blocs";
 import { COULEURS, LONGUEURS } from "./contenus";
@@ -9,6 +10,7 @@ export default function Page({ children }: { children: ReactNode }) {
   return (
     <>
       <a className="saut" href="#contenu">Aller au contenu</a>
+      {!venteOuverte && <p className="ouverture">Ouverture bientôt : les commandes ne sont pas encore ouvertes.</p>}
       <header className="tete">
         <a className="logo" href="/">Bal de Promo</a>
         <nav aria-label="Rayons">{NAV.map(([h, n]) => <a key={h} href={h}>{n}</a>)}</nav>
@@ -31,7 +33,7 @@ export default function Page({ children }: { children: ReactNode }) {
           <div><p className="titre4">Aide</p><ul><li><a href="/guide-des-tailles">Guide des tailles</a></li><li><a href="/livraison-retours">Livraison et retours</a></li><li><a href="/contact">Contact</a></li><li><a href="/retractation">Renoncer au contrat ici</a></li></ul></div>
           <div><p className="titre4">Informations</p><ul><li><a href="/mentions-legales">Mentions légales</a></li><li><a href="/cgv">Conditions de vente</a></li><li><a href="/confidentialite">Confidentialité</a></li></ul></div>
         </div>
-        <p className="fin">Les photos de bal sont des images d’illustration créées par intelligence artificielle d’après nos modèles. Les photos des robes sont celles des fabricants.<br />Site en préproduction : les commandes sont des démonstrations, sans paiement ni envoi.</p>
+        <p className="fin">Les photos de bal sont des images d’illustration créées par intelligence artificielle d’après nos modèles. Les photos des robes sont celles des fabricants.</p>
       </footer>
     </>
   );

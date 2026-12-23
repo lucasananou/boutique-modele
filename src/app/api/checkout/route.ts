@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { venteOuverte } from "@/lib/vente";
 import { randomUUID } from "crypto";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
@@ -55,6 +56,7 @@ function msg(locale: Locale, fr: string, en: string) {
 }
 
 export async function POST(req: Request) {
+  if (!venteOuverte) return NextResponse.json({ error: "Les commandes ne sont pas encore ouvertes." }, { status: 403 });
   // Anti-abus : ~10 initiations de paiement / minute / IP.
   const ip = getClientIp(req.headers);
   const limit = rateLimit(`checkout:${ip}`, { limit: 10, windowMs: 60_000 });

@@ -1,3 +1,4 @@
+import { venteOuverte } from "@/lib/vente";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
@@ -18,6 +19,7 @@ const Large = ({ titre, texte, children }: { titre: string; texte?: React.ReactN
 export const Panier = () => <Large titre="Ton panier"><PanierPage /></Large>;
 
 export async function Commande() {
+  if (!venteOuverte) return <Large titre="Ouverture bientôt"><p>Les commandes ne sont pas encore ouvertes. Tu peux déjà parcourir tous les modèles et comparer leurs mesures.</p><p style={{ marginTop: 20 }}><a className="btn" href="/robes">Voir les modèles</a></p></Large>;
   const s = await auth();
   const u = s?.user?.id ? await prisma.user.findUnique({ where: { id: s.user.id }, select: { email: true, name: true } }) : null;
   return <Large titre="Ta commande"><CommandeForm email={u?.email} nom={u?.name ?? undefined} connectee={Boolean(u)} demo={!isStripeLive} /></Large>;

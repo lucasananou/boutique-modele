@@ -1,3 +1,4 @@
+import { COULEURS, LONGUEURS } from "./front/contenus";
 import type { StoreConfig } from "../types";
 import { images } from "./images";
 import { nav } from "./nav";
@@ -100,6 +101,7 @@ export const config: StoreConfig = {
       manageSubscription: "/compte",
     },
     passthrough: [],
+    sitemapPaths: ["/", "/robes", ...LONGUEURS.map((r) => `/${r.slug}`), "/jupes-amples", "/couleurs", ...COULEURS.map((c) => `/couleur/${c.slug}`), "/guide-des-tailles", "/livraison-retours", "/contact", "/mentions-legales", "/cgv", "/confidentialite"],
   },
 
   promos: { cartRecoveryCode: "PANIER10", cartRecoveryPercent: 10 },

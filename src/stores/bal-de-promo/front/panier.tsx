@@ -1,5 +1,6 @@
 "use client";
 
+import { BIENTOT, venteOuverte } from "@/lib/vente";
 import { useEffect, useState } from "react";
 import { eur, readCart, setQuantity, subscribe, total, writeCart, type CartLine } from "./cart";
 
@@ -33,7 +34,7 @@ export function PanierPage() {
   const c = usePanier();
   if (!c) return <div className="attente" aria-busy="true" />;
   if (!c.length) return <Vide />;
-  return <div className="achat"><Lignes c={c} /><aside><Somme c={c} /><a className="btn" href="/commande">Passer la commande</a><p>Livraison en 7 à 15 jours. Tu as 14 jours après réception pour changer d’avis.</p></aside></div>;
+  return <div className="achat"><Lignes c={c} /><aside><Somme c={c} />{venteOuverte ? <a className="btn" href="/commande">Passer la commande</a> : <button type="button" className="btn" disabled>{BIENTOT}</button>}<p>Livraison en 7 à 15 jours. Tu as 14 jours après réception pour changer d’avis.</p></aside></div>;
 }
 
 export function CommandeForm({ email, nom, connectee, demo }: { email?: string; nom?: string; connectee: boolean; demo: boolean }) {

@@ -144,3 +144,6 @@ main p a,main dd a,main legend a{text-decoration:underline;text-underline-offset
  .barre .btn{min-height:48px;padding:0 22px}.barre b{display:block}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .encre{color:var(--encre)}
+
+/* Vente fermée */
+.ouverture{background:#f1f2f4;color:#1d1f23;font-size:14px;line-height:1.4;text-align:center;padding:8px 16px;margin:0}

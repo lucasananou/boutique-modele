@@ -1,5 +1,6 @@
 "use client";
 
+import { BIENTOT, venteOuverte } from "@/lib/vente";
 import { useEffect, useRef, useState } from "react";
 import type { Coloris, Declinaison, Mesure } from "./catalog";
 import { addLine, eur } from "./cart";
@@ -61,7 +62,7 @@ export function Fiche(p: Props) {
             <div>{p.tailles.map((t) => { const ok = c.tailles.includes(t); const m = ok && mesure(t)?.poitrine; return <label key={t} title={ok ? undefined : `Pas de ${t} en ${couleur.toLowerCase()}`}><input type="radio" name="taille" value={t} disabled={!ok} checked={taille === t} onChange={() => { setTaille(t); setEtat(""); }} /><span><b>{t}</b><small>{m ? `${m} cm` : ok ? " " : "épuisée"}</small></span></label>; })}</div>
             <p className="gris-txt">Sous chaque taille : le tour de poitrine de la robe.</p>
           </fieldset>
-          <button type="button" className="btn choix__btn" ref={bouton} onClick={ajouter}>{libelle}</button>
+          <button type="button" className="btn choix__btn" ref={bouton} disabled={!venteOuverte} onClick={ajouter}>{venteOuverte ? libelle : BIENTOT}</button>
           <p className="etat" role="status">
             {etat === "manque" && <span className="erreur">Choisis d’abord ta taille.</span>}
             {etat === "ajoute" && <>C’est dans ton panier : {p.nom}, {couleur.toLowerCase()}, taille {taille}. <a href="/panier">Voir le panier</a></>}
@@ -69,7 +70,7 @@ export function Fiche(p: Props) {
           <ul className="garanties"><li>Livraison suivie en 7 à 15 jours</li><li>14 jours pour changer d’avis, retour à tes frais</li></ul>
         </div>
       </div>
-      <div className={`barre${barre ? " barre--oui" : ""}`} inert={!barre}><p><b>{p.nom}</b> {eur(prix)}</p>{etat === "ajoute" ? <a className="btn" href="/panier">Voir le panier</a> : <button type="button" className="btn" onClick={ajouter}>{taille ? `Ajouter en ${taille}` : "Choisir ma taille"}</button>}</div>
+      <div className={`barre${barre ? " barre--oui" : ""}`} inert={!barre}><p><b>{p.nom}</b> {eur(prix)}</p>{etat === "ajoute" ? <a className="btn" href="/panier">Voir le panier</a> : <button type="button" className="btn" disabled={!venteOuverte} onClick={ajouter}>{venteOuverte ? taille ? `Ajouter en ${taille}` : "Choisir ma taille" : BIENTOT}</button>}</div>
       <section className="gris" id="mesures">
         <div className="mesures">
           <div><h2>Les mesures de la robe</h2><p>En centimètres, pour la couleur {couleur.toLowerCase()}. Ce sont celles du vêtement : garde 2 à 4 cm d’aisance par rapport à ton corps.</p>{p.noteLongueur && <p>Longueur : {p.noteLongueur.charAt(0).toLowerCase() + p.noteLongueur.slice(1)}.</p>}{petit && <p><b className="encre">Attention : le tour de poitrine annoncé par le fabricant est nettement plus petit que sur nos autres robes de même taille. Fie-toi aux centimètres, pas à la lettre.</b></p>}<p><a href="/guide-des-tailles">Comment te mesurer</a></p></div>

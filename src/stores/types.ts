@@ -244,6 +244,8 @@ export interface StoreConfig {
     };
     /** Préfixes servis par le modèle et non par la vitrine (en plus de /admin). */
     passthrough: readonly string[];
+    /** Chemins publics hors fiches produit, pour sitemap.xml (absent : pages du modèle). */
+    sitemapPaths?: readonly string[];
   };
 
   promos: {
