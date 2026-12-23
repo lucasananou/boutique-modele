@@ -18,6 +18,12 @@ const seller = store.seller;
 const legalEmail = seller?.email ?? brand.contact.email;
 const { returnDays, freeReturns } = store.commerce;
 
+/** Tarif de port, lu dans la même règle que le checkout (config.commerce.shipping). */
+const shippingRule = store.commerce.shipping;
+const shippingSentence = shippingRule?.freeFromQuantity
+  ? ` En France métropolitaine, les frais de livraison sont de ${(shippingRule.flatRate / 100).toFixed(2).replace(".", ",")} € par commande d'un seul article et la livraison est offerte à partir de ${shippingRule.freeFromQuantity} articles dans la même commande, identiques ou différents.`
+  : "";
+
 /** Bandeau pour les versions en/he : le texte français fait foi. */
 export function FrenchOnlyNotice({ locale }: { locale: Locale }) {
   if (locale === "fr") return null;
@@ -140,7 +146,7 @@ export function CgvText({ locale }: { locale: Locale }) {
         Les prix sont indiqués en euros, toutes taxes comprises. Le prix applicable est celui
         affiché au moment de la validation de la commande. Les frais de livraison éventuels sont
         indiqués avant le paiement ; la livraison standard est offerte lorsque le site
-        l&apos;indique. Un prix barré correspond au prix antérieurement pratiqué par le vendeur.
+        l&apos;indique.{shippingSentence} Un prix barré correspond au prix antérieurement pratiqué par le vendeur.
       </p>
 
       <h2>4. Commande</h2>

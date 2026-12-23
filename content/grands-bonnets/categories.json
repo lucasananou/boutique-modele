@@ -1,0 +1,5 @@
+[
+ {"slug":"souples","name":"Soutiens-gorge souples","description":"Bonnets sans mousse, du F au M.","imageAlt":"Soutien-gorge vert sapin brodé","imageSrc":"/stores/grands-bonnets/p/emeraude-vert-sapin-1.webp","sortOrder":0,"urlSlug":"soutiens-gorge-souples","seoTitle":"Soutien-gorge souple grand bonnet"},
+ {"slug":"mousse-fine","name":"Soutiens-gorge en mousse fine","description":"Bas du bonnet en mousse fine, du F au M.","imageAlt":"Soutien-gorge noir à voile","imageSrc":"/stores/grands-bonnets/p/olivier-noir-1.webp","sortOrder":1,"urlSlug":"soutiens-gorge-mousse-fine","seoTitle":"Soutien-gorge en mousse fine grand bonnet"},
+ {"slug":"rembourres","name":"Soutiens-gorge rembourrés","description":"Coques rembourrées, du F au K.","imageAlt":"Soutien-gorge rembourré en dentelle","imageSrc":"/stores/grands-bonnets/p/bruyere-vieux-rose-1.webp","sortOrder":2,"urlSlug":"soutiens-gorge-rembourres","seoTitle":"Soutien-gorge rembourré grand bonnet"}
+]

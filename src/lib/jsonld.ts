@@ -89,8 +89,11 @@ function merchantReturnPolicyLd() {
 
 /** Livraison annoncée (pays et délais : config boutique, `commerce`). */
 function shippingDetailsLd() {
+  const rule = store.commerce.shipping;
   return {
     "@type": "OfferShippingDetails",
+    // L'offre porte sur un article : port d'une commande d'un seul article.
+    ...(rule ? { shippingRate: { "@type": "MonetaryAmount", value: (rule.flatRate / 100).toFixed(2), currency: brand.currency } } : {}),
     shippingDestination: {
       "@type": "DefinedRegion",
       addressCountry: store.commerce.country,

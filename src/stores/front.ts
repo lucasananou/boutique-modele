@@ -21,7 +21,7 @@ import type { ComponentType, ReactNode } from "react";
 export type SearchParams = Record<string, string | string[] | undefined>;
 
 export interface FrontRoute {
-  metadata?: Metadata;
+  metadata?: Metadata | Promise<Metadata>;
   render: (props: { searchParams: SearchParams }) => ReactNode | Promise<ReactNode>;
 }
 

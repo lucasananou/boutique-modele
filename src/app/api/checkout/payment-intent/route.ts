@@ -8,10 +8,12 @@ import {
   applyPromo,
   nextOrderReference,
   markOrderPaid,
+  shippingFor,
 } from "@/lib/orders";
 import { auth } from "@/auth";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import { requestOrigin } from "@/lib/site";
+import { validateShippingAddress } from "@/lib/address";
 import { localizedPath, type Locale } from "@/lib/i18n";
 
 /**
@@ -83,7 +85,12 @@ export async function POST(req: Request) {
     );
   }
 
-  const { email, giftWrap, promoCode, shipping, lines, orderId } = parsed.data;
+  const { email, giftWrap, promoCode, lines, orderId } = parsed.data;
+  const address = validateShippingAddress(parsed.data.shipping);
+  if (!address.ok) {
+    return NextResponse.json({ error: address.error, field: address.field }, { status: 422 });
+  }
+  const shipping = address.address;
   const locale: Locale = parsed.data.locale ?? "fr";
 
   // Prix recalculés serveur (jamais le client).
@@ -95,10 +102,11 @@ export async function POST(req: Request) {
     );
   }
 
-  // Promo validée serveur.
+  // Promo validée serveur, puis frais de port (même règle que /api/checkout).
   const promo = await applyPromo(promoCode, subtotal, currency);
   const discount = promo?.discount ?? 0;
-  const amountTotal = Math.max(0, subtotal - discount);
+  const shippingAmount = shippingFor(items, subtotal - discount, currency);
+  const amountTotal = Math.max(0, subtotal - discount) + shippingAmount;
 
   const session = await auth();
 
@@ -113,6 +121,7 @@ export async function POST(req: Request) {
     giftWrap: Boolean(giftWrap),
     discountCode: promo?.code,
     discountAmount: discount,
+    shippingAmount,
     shippingName: shipping.fullName,
     shippingLine1: shipping.line1,
     shippingZip: shipping.zip,
@@ -177,6 +186,7 @@ export async function POST(req: Request) {
     reference: order.reference,
     subtotal,
     discount,
+    shippingAmount,
     amountTotal,
     promoCode: promo?.code ?? null,
     promoDetail: promo?.detail ?? null,

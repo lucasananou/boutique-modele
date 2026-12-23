@@ -53,6 +53,12 @@ export function validateShippingAddress(
   if (!allowed.includes(country)) {
     return { ok: false, field: "country", error: `We only ship to ${allowed.join(", ")} addresses for now.` };
   }
+  if (country === "FR" && store.commerce.frMainlandOnly) {
+    const zip = a.zip.replace(/\s/g, "");
+    if (!/^\d{5}$/.test(zip)) return { ok: false, field: "zip", error: "Le code postal compte 5 chiffres." };
+    if (/^9[78]/.test(zip)) return { ok: false, field: "zip", error: "Nous livrons en France métropolitaine seulement." };
+    return { ok: true, address: { ...a, country, zip } };
+  }
   if (country === "US") {
     const state = (a.state ?? "").trim().toUpperCase();
     if (!US_STATE_CODES.has(state)) {

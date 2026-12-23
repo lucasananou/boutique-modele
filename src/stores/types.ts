@@ -173,8 +173,11 @@ export interface StoreConfig {
     /**
      * Frais de port, en unités mineures de la devise du catalogue. Absent :
      * livraison toujours offerte. `freeOver` : seuil de gratuité (null = jamais).
+     * `freeFromQuantity` : port offert à partir de ce nombre d'articles.
      */
-    shipping?: { flatRate: number; freeOver: number | null; label: string };
+    shipping?: { flatRate: number; freeOver: number | null; freeFromQuantity?: number; label: string };
+    /** France : refuse les codes postaux d'outre-mer (97, 98), non desservis au tarif annoncé. */
+    frMainlandOnly?: boolean;
   };
 
   /**
@@ -244,6 +247,8 @@ export interface StoreConfig {
     };
     /** Préfixes servis par le modèle et non par la vitrine (en plus de /admin). */
     passthrough: readonly string[];
+    /** Chemins publics hors fiches produit, pour sitemap.xml (absent : pages du modèle). */
+    sitemapPaths?: readonly string[];
   };
 
   promos: {

@@ -5,6 +5,7 @@ import { variantPrice } from "@/lib/productUtils";
 import { sendOrderConfirmation, sendAdminNewOrder } from "@/lib/email";
 import type { Locale } from "@/lib/i18n";
 import { convertFromEur, currencyFor, type Currency } from "@/lib/currency";
+import { shippingCost } from "@/lib/shipping";
 import { store } from "@/stores";
 
 export interface IncomingLine {
@@ -99,13 +100,15 @@ export async function priceLines(lines: IncomingLine[], locale: Locale = "fr"): 
 /**
  * Frais de port d'une commande (unités mineures de `currency`) selon
  * config.commerce.shipping : offerts si la commande contient un abonnement
- * (config.subscriptions.freeShipping) ou dépasse le seuil de gratuité.
+ * (config.subscriptions.freeShipping), atteint la quantité ou dépasse le seuil
+ * de gratuité. La règle elle-même est dans src/lib/shipping.ts.
  */
 export function shippingFor(items: PricedLine[], amountAfterDiscount: number, currency: Currency): number {
   const rule = store.commerce.shipping;
   if (!rule || items.length === 0) return 0;
   if (store.subscriptions?.freeShipping && items.some((i) => i.intervalDays)) return 0;
   if (rule.freeOver !== null && amountAfterDiscount >= convertFromEur(rule.freeOver, currency)) return 0;
+  if (shippingCost(items.reduce((n, i) => n + i.quantity, 0), 0) === 0) return 0;
   return convertFromEur(rule.flatRate, currency);
 }
 

@@ -56,3 +56,6 @@ public/customer-reviews/*.png
 
 # worker MapLibre copié au build (scripts/copy-maplibre-worker.mjs)
 /public/maplibre/
+
+# Photos fournisseur : hors dépôt (projets/ecommerce-niches/lancement-5/grands-bonnets/photos.py)
+/public/stores/grands-bonnets/p/
