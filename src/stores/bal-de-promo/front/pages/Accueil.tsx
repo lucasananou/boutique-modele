@@ -43,7 +43,7 @@ export default async function Accueil() {
       </section>
       <Conseils slugs={["date-bal-de-promo", "robe-bal-de-promo-3e", "chaussures-robe-longue"]} titre="Prépare ton bal" />
       <section className="gris recit">
-        <div className="recit__texte"><h2>Une boutique, un seul sujet</h2><p>Bal de Promo ne vend que des robes de bal et de soirée, pour la 3e, la terminale ou une fête de fin d’année. Elles viennent de plusieurs fabricants et partent d’un entrepôt en Pologne. Nous ne les fabriquons pas et nous le disons : <a href="/qui-sommes-nous">qui sommes-nous</a>.</p></div>
+        <div className="recit__texte"><h2>Une boutique, un seul sujet</h2><p>Bal de Promo ne vend que des robes de bal et de soirée, pour la 3e, la terminale ou une fête de fin d’année. Elles viennent de plusieurs fabricants et partent d’un entrepôt en Pologne. Nous ne les fabriquons pas et nous le disons : <a href="/qui-sommes-nous">qui sommes-nous</a>.</p><p>Quelle robe choisir ? Cela dépend surtout de comment tu veux danser et de la longueur qui te met à l’aise : une <a href="/robes-longues">robe longue</a> marque le plus l’occasion mais demande d’ajuster l’ourlet à la chaussure choisie, une <a href="/robes-midi">robe midi</a> se porte sans retouche à prévoir, et une <a href="/robes-courtes">robe courte</a> laisse le plus de liberté de mouvement.</p></div>
         <div className="recit__chiffres"><h2>Ce qui est compris</h2><p>La livraison en France métropolitaine, en 7 à 15 jours, et 14 jours pour changer d’avis. Le retour est à ta charge : <a href="/livraison-retours">délais et retours</a>.</p><p>Tu as moins de 18 ans ? C’est un parent qui commande. Une question ? <a href="/contact">Écris-nous</a>.</p></div>
       </section>
     </Page>
