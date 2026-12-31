@@ -462,8 +462,8 @@ const fr = {
           a: "Chaque fiche indique les mesures du vêtement pour chaque taille (poitrine, taille, hanches, longueur). Comparez-les à un vêtement qui vous va bien, posé à plat. Entre deux tailles, prenez la plus grande. Les modèles en tailles numériques (36, 38…) suivent la taille polonaise : un 38 polonais correspond à peu près à un 40 français.",
         },
         {
-          q: "Robes de bal de promo",
-          a: "Robes de bal de promo",
+          q: "Quelle robe choisir pour un bal de promo ?",
+          a: "Cela dépend surtout de deux choses : comment tu veux danser, et quelle longueur te met à l'aise. Une robe longue marque le plus l'occasion mais demande d'ajuster l'ourlet à la chaussure choisie (voir notre guide chaussures) ; une robe midi se porte avec des talons ou des plats sans retouche à prévoir ; une robe courte laisse le plus de liberté de mouvement toute la soirée. Compte environ six semaines avant le bal pour commander et, si besoin, faire retoucher.",
         },
       ],
     },
