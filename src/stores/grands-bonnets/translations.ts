@@ -462,8 +462,8 @@ const fr = {
           a: "Mesurez-vous sous la poitrine puis à l'endroit le plus fort, et comparez aux centimètres de la fiche. Nos tailles sont françaises : l'étiquette du fabricant porte la taille européenne, tour de dos moins 15.",
         },
         {
-          q: "Soutiens-gorge grands bonnets",
-          a: "Soutiens-gorge grands bonnets",
+          q: "Qu'est-ce qu'un grand bonnet de soutien-gorge ?",
+          a: "Le bonnet correspond à l'écart entre le tour de poitrine et le tour sous la poitrine : plus cet écart est grand, plus la lettre de bonnet avance dans l'alphabet (D, E, F, G…). Un grand bonnet ne veut pas dire un grand tour de dos : on peut avoir un bonnet G avec un dos de 85 cm. C'est pour cette poitrine volumineuse, quel que soit le tour de dos, que nos modèles sont pensés, avec un maintien et des bretelles renforcées adaptés à ce volume.",
         },
       ],
     },

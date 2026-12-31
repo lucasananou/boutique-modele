@@ -52,7 +52,7 @@ const B: Record<string, [string, string]> = {
   G: ["Soutien-gorge bonnet G : le plus de choix, dos 80 à 120", "Chaque modèle de la boutique existe dans au moins une taille en G."],
   H: ["Soutien-gorge bonnet H : tailles du 80H au 115H en stock", "Du choix dans les trois types de bonnets, souples, en mousse fine et rembourrés."],
   I: ["Soutien-gorge bonnet I : du 80I au 110I, avec les mesures", "Le I existe bien : c’est la lettre qui suit le H, 2 cm plus loin."],
-  J: ["Soutien-gorge bonnet J : dos 80 à 110, sans armature aussi", "Plus de vingt modèles, dont deux sans armature."],
+  J: ["Soutien-gorge bonnet J : dos 80 à 110, sans armature aussi", "Pour savoir si vous êtes en J : mesurez le tour sous la poitrine puis le tour de poitrine au plus fort, l'écart entre les deux donne la lettre (30 à 32 cm pour un J). Plus de vingt modèles, dont deux sans armature."],
   K: ["Soutien-gorge bonnet K : modèles et mesures, dos 80 à 105", "Surtout des modèles souples, montés en plusieurs pièces."],
   L: ["Soutien-gorge bonnet L : du 80L au 100L, mesures en cm", "Une dizaine de modèles, presque tous souples et montés en plusieurs pièces."],
   M: ["Soutien-gorge bonnet M : notre plus grand bonnet, en cm", "Le plus grand bonnet que nous proposons."],
