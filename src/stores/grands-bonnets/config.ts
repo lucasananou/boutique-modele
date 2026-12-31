@@ -22,7 +22,7 @@ export const config: StoreConfig = {
   sections: {
     productHighlights: false,
     valuesBand: false,
-    homeFaq: true,
+    homeFaq: false,
   },
 
   brand: {
