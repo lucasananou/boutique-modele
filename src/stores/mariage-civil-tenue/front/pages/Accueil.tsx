@@ -42,7 +42,8 @@ export default async function Accueil() {
       <section id="chercher" className="recit">
         <div className="recit__texte"><h2>Une boutique pour la mairie, rien d’autre</h2>
           <p>Un mariage civil se passe assise, debout, puis sur un parvis. Il lui faut une tenue dans laquelle on marche et on signe, pas une robe de bal. Nous ne vendons que cela : <a href="/robes">des robes</a>, <a href="/combinaisons">des combinaisons</a> et <a href="/tailleurs-et-vestes">des tailleurs</a> blancs ou très clairs, sans traîne ni jupon.</p>
-          <p>Nous ne les fabriquons pas et nous n’inventons pas ce que le fabricant ne dit pas : une matière ou une mesure absente est écrite comme absente. Pour savoir qui vend et d’où viennent les vêtements, lisez <a href="/qui-sommes-nous">qui sommes-nous</a>. Les <a href="/livraison-retours">délais et les retours</a> sont expliqués, et vous pouvez <a href="/contact">nous écrire</a>.</p></div>
+          <p>Nous ne les fabriquons pas et nous n’inventons pas ce que le fabricant ne dit pas : une matière ou une mesure absente est écrite comme absente. Pour savoir qui vend et d’où viennent les vêtements, lisez <a href="/qui-sommes-nous">qui sommes-nous</a>. Les <a href="/livraison-retours">délais et les retours</a> sont expliqués, et vous pouvez <a href="/contact">nous écrire</a>.</p>
+          <p>Quelle couleur, pour la mairie ? Tout sauf le blanc franc et l’ivoire, réservés à la mariée. En dehors de ça, le choix se fait selon la saison et le lieu, pas selon une règle stricte ; les tons unis ou les imprimés discrets passent bien en photo de groupe.</p></div>
         <div><h2>Chercher par envie</h2><Styles tout={tout} /></div>
       </section>
       <Conseils slugs={["duree-mariage-civil", "se-marier-en-pantalon", "robe-mariage-civil-50-ans"]} titre="Préparer la mairie" />

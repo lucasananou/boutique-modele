@@ -462,8 +462,8 @@ const fr = {
           a: "Chaque fiche indique les mesures du vêtement pour chaque taille (poitrine, taille, hanches, longueur). Comparez-les à un vêtement qui vous va bien, posé à plat. Entre deux tailles, prenez la plus grande. Les modèles en tailles numériques (36, 38…) suivent la taille polonaise : un 38 polonais correspond à peu près à un 40 français.",
         },
         {
-          q: "Quelle couleur de robe pour un mariage civil ?",
-          a: "Toutes les couleurs conviennent, sauf le blanc, l'ivoire et les tons très proches, réservés à la mariée : même en invitée, mieux vaut les éviter. En dehors de ça, le choix se fait surtout selon la saison et le lieu de la cérémonie (mairie, salle, extérieur), pas selon une règle stricte. Les tons unis et les imprimés discrets passent bien en photo de groupe ; gardez le noir total pour une tenue de soirée plutôt que pour la cérémonie si vous voulez un rendu plus festif.",
+          q: "Tenues pour un mariage civil",
+          a: "Tenues pour un mariage civil",
         },
       ],
     },
